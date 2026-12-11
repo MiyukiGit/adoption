@@ -32,8 +32,10 @@ change statuses through the Supabase dashboard.
 ## Automatically deploy database changes from GitHub
 
 The workflow at [`.github/workflows/supabase-migrations.yml`](./.github/workflows/supabase-migrations.yml)
-applies new migration files when they are pushed to the `main` branch. It can
-also be started manually from the repository's **Actions** tab.
+applies new migration files when they are pushed to the `master` branch. It can
+also be started manually from the repository's **Actions** tab. The workflow
+uses the Supabase CLI to apply files in `supabase/migrations/`; editing
+`supabase-schema.sql` alone does not deploy a change.
 
 1. In Supabase, create an access token under your account's **Access Tokens**
    settings. Copy the project's database password from the project you created.
@@ -50,9 +52,11 @@ also be started manually from the repository's **Actions** tab.
 
 The first migration safely creates the application table and replaces its
 policies if the table was already created using `supabase-schema.sql`. After
-switching to migrations, make future schema changes by adding a new,
-timestamped SQL file under `supabase/migrations/` and pushing it to `main`.
-Do not edit the remote schema directly in the dashboard after migration
-tracking has started, or migration history can get out of sync. The publishable
-key in `supabase-config.js` is not a deployment credential; never add a
-Supabase secret key or database password to the repository.
+switching to migrations, make each future database change in a new,
+timestamped SQL file under `supabase/migrations/` and push it to `master`.
+This includes SQL that inserts or updates database records; each migration is
+applied once, so do not edit a migration after it has been deployed. Do not edit
+the remote schema directly in the dashboard after migration tracking has
+started, or migration history can get out of sync. The publishable key in
+`supabase-config.js` is not a deployment credential; never add a Supabase
+secret key or database password to the repository.

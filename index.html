@@ -1742,14 +1742,14 @@
               <i class="fa-solid fa-paw" aria-hidden="true"></i>
               My Applications
             </h2>
-            <p class="section-sub">Track the adoption applications you've submitted in this demo.</p>
+            <p class="section-sub">Track the adoption applications you've submitted.</p>
           </div>
         </div>
 
         <div id="myapps-guest" class="apps-empty">
           <i class="fa-solid fa-folder-open" aria-hidden="true"></i>
           <h3 style="margin-bottom:6px;">Please log in to view your applications</h3>
-          <p>Your submitted demo applications will appear here after you log in.</p>
+          <p>Your submitted applications will appear here after you log in.</p>
           <div class="apps-login-prompt">
             <a class="btn btn-primary" href="#login" id="myapps-login-link"><i class="fa-solid fa-user" aria-hidden="true"></i> Login / Register</a>
           </div>
@@ -1757,6 +1757,8 @@
 
         <div id="myapps-authed" style="display:none;">
           <p class="section-sub" id="myapps-welcome" style="margin-top:-10px; margin-bottom: 8px;"></p>
+          <p class="form-msg error" id="apps-error" role="status"></p>
+          <p class="form-msg" id="apps-loading" role="status" style="display:none;">Loading your applications...</p>
           <div class="apps-grid" id="apps-list"></div>
           <div id="apps-empty" class="apps-empty" style="display:none;">
             <i class="fa-regular fa-heart" aria-hidden="true"></i>
@@ -1905,10 +1907,10 @@
             <button class="btn btn-primary" type="submit" style="width:100%;">Login</button>
             <div class="form-alt"><button type="button" id="forgot-toggle" class="text-btn">Forgot password?</button></div>
             <div class="forgot-panel" id="forgot-panel">
-              <strong>Demo only:</strong> Real password recovery isn't available in this demo. Please create a new demo account or use the account details you registered with on this browser.
+              Enter your email above, then choose “Forgot password?” to receive a secure reset link.
             </div>
             <p class="form-alt">Don't have an account? <button type="button" id="show-register">Register</button></p>
-            <p class="form-note"><strong>Demo notice:</strong> This is a frontend demonstration only. Accounts are stored locally in your browser for demo purposes and are not secure real authentication.</p>
+            <p class="form-note">Use your email address and password to sign in. Gmail addresses are supported.</p>
           </div>
         </form>
 
@@ -1936,9 +1938,26 @@
           <p class="form-msg error" id="register-general-error" aria-live="polite"></p>
           <p class="form-msg success" id="register-success" aria-live="polite"></p>
           <div class="form-footer">
-            <button class="btn btn-primary" type="submit" style="width:100%;">Create Demo Account</button>
+            <button class="btn btn-primary" type="submit" style="width:100%;">Create Account</button>
             <p class="form-alt">Already have an account? <button type="button" id="show-login">Login</button></p>
-            <p class="form-note"><strong>Demo notice:</strong> This is a frontend demonstration only. Accounts are stored locally in your browser for demo purposes and are not secure real authentication.</p>
+            <p class="form-note">You can register with Gmail or any other valid email address. Check your inbox to confirm your account.</p>
+          </div>
+        </form>
+
+        <form id="recovery-form" class="form-stack" novalidate style="display:none;">
+          <div>
+            <label class="field-label" for="recovery-password">New password</label>
+            <div class="input-wrap"><input id="recovery-password" type="password" autocomplete="new-password" placeholder="Create a new password" /></div>
+            <p class="form-msg error" id="recovery-password-error" aria-live="polite"></p>
+          </div>
+          <div>
+            <label class="field-label" for="recovery-confirm">Confirm new password</label>
+            <div class="input-wrap"><input id="recovery-confirm" type="password" autocomplete="new-password" placeholder="Confirm your new password" /></div>
+            <p class="form-msg error" id="recovery-confirm-error" aria-live="polite"></p>
+          </div>
+          <p class="form-msg error" id="recovery-general-error" aria-live="polite"></p>
+          <div class="form-footer">
+            <button class="btn btn-primary" type="submit" style="width:100%;">Update Password</button>
           </div>
         </form>
       </div>
@@ -1998,7 +2017,7 @@
           <p class="form-msg error" id="adopt-general-error" aria-live="polite"></p>
           <div class="form-footer">
             <button class="btn btn-primary" type="submit">Submit Application <span class="btn-arrow" aria-hidden="true">&rarr;</span></button>
-            <p class="form-note">This is a demo application. Your submission is saved locally in this browser only.</p>
+            <p class="form-note">Your application is securely saved to the adoption centre's database.</p>
           </div>
         </form>
       </div>
@@ -2037,13 +2056,15 @@
   </footer>
 
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
   <script>
     (function () {
       "use strict";
 
       var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-      /* ===== App: demo auth + animal details + adoption (frontend only, localStorage) ===== */
+      /* ===== App: Supabase auth + animal details + adoption applications ===== */
       var ANIMALS = {
         milo:   { id:"milo",   name:"Milo",   age:"2 Years", species:"Cat", breed:"Domestic Shorthair", gender:"Male",   status:"Available", image:"https://images.unsplash.com/photo-1574158622682-e40e69881006?auto=format&fit=crop&w=1100&q=80", alt:"Milo, a brown tabby cat with bright green eyes", description:"Milo is a curious and affectionate tabby who loves sunny windowsills and gentle chin scratches. He settles in quickly and would make a wonderful companion for a calm, loving home." },
         bella:  { id:"bella",  name:"Bella",  age:"3 Years", species:"Dog", breed:"Golden Retriever",    gender:"Female", status:"Pending",   image:"https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=1100&q=80", alt:"Bella, a cheerful golden retriever with a happy smile", description:"Bella is a sweet, people-loving golden retriever with a gentle heart. She enjoys walks, playtime, and being close to her humans. Bella is currently pending adoption." },
@@ -2052,24 +2073,26 @@
         cleo:   { id:"cleo",   name:"Cleo",   age:"3 Years", species:"Cat", breed:"Persian",             gender:"Female", status:"Pending",   image:"https://images.unsplash.com/photo-1592194996308-7b43878e84a6?auto=format&fit=crop&w=1100&q=80", alt:"Cleo, a long-haired Persian cat resting on a sofa", description:"Cleo is a graceful Persian cat who enjoys quiet afternoons and cozy spots. She has a calm, regal charm and loves gentle attention. Cleo is currently pending adoption." },
         max:    { id:"max",    name:"Max",    age:"2 Years", species:"Dog", breed:"Labrador Retriever",  gender:"Male",   status:"Available", image:"https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=1100&q=80", alt:"Max, a friendly labrador retriever looking at the camera", description:"Max is a playful Labrador with endless enthusiasm and a loyal nature. He loves games, outdoor time, and learning new tricks - a perfect match for an active family." }
       };
-      var K = { users:"bck_users", session:"bck_session", apps:"bck_applications", pending:"bck_pending_adopt" };
+      var config = window.SUPABASE_CONFIG || {};
+      var supabaseClient = null;
+      var currentUser = null;
+      var applications = [];
+      var applicationsLoading = false;
+      var applicationsError = "";
+      var authReady = false;
+      var pendingAdoptId = null;
+      if (window.supabase && typeof config.url === "string" && typeof config.anonKey === "string" &&
+          config.url.indexOf("YOUR_") !== 0 && config.anonKey.indexOf("YOUR_") !== 0) {
+        try {
+          supabaseClient = window.supabase.createClient(config.url, config.anonKey);
+        } catch(error) {
+          console.error("Could not initialize Supabase. Check supabase-config.js.", error);
+        }
+      }
 
-      function canUseStorage(){ try{ var t="__bck__"; localStorage.setItem(t,"1"); localStorage.removeItem(t); return true; }catch(e){ return false; } }
-      var hasStore = canUseStorage();
-      function loadJSON(key, fallback){ if(!hasStore) return fallback; try{ var raw=localStorage.getItem(key); if(!raw) return fallback; var v=JSON.parse(raw); return v==null?fallback:v; }catch(e){ return fallback; } }
-      function saveJSON(key, val){ if(!hasStore) return false; try{ localStorage.setItem(key, JSON.stringify(val)); return true; }catch(e){ return false; } }
-      function storeOrWarn(){ if(!hasStore){ showToast("Browser storage is unavailable in this context. Demo account features may not work.", "error"); return false; } return true; }
-      function rmKey(key){ if(!hasStore) return; try{ localStorage.removeItem(key); }catch(e){} }
-      function getUsers(){ var u=loadJSON(K.users,[]); return Array.isArray(u)?u:[]; }
-      function saveUsers(u){ return saveJSON(K.users,u); }
-      function getSession(){ var s=loadJSON(K.session,null); return (s && typeof s.email==="string") ? s : null; }
-      function setSession(s){ return saveJSON(K.session,s); }
-      function clearSession(){ rmKey(K.session); }
-      function getApps(){ var a=loadJSON(K.apps,[]); return Array.isArray(a)?a:[]; }
-      function saveApps(a){ return saveJSON(K.apps,a); }
-      function getPendingAdopt(){ var v=loadJSON(K.pending,null); return typeof v==="string"?v:null; }
-      function setPendingAdopt(id){ saveJSON(K.pending,id); }
-      function clearPendingAdopt(){ rmKey(K.pending); }
+      function getPendingAdopt(){ return pendingAdoptId; }
+      function setPendingAdopt(id){ pendingAdoptId = id; }
+      function clearPendingAdopt(){ pendingAdoptId = null; }
       function normEmail(e){ return String(e||"").trim().toLowerCase(); }
       function validEmail(e){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(e||"").trim()); }
       function esc(s){ return String(s||"").replace(/[&<>"']/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
@@ -2078,18 +2101,73 @@
       var toastTimer = null;
       function showToast(msg, type){ if(!toastEl) return; toastEl.textContent=msg; toastEl.className="site-toast show"+(type==="error"?" error":""); clearTimeout(toastTimer); toastTimer=setTimeout(function(){ toastEl.classList.remove("show"); }, 3600); }
 
-      function getCurrentUser(){
-        var session = getSession(); if(!session) return null;
-        var users = getUsers();
-        for(var i=0;i<users.length;i++){ if(normEmail(users[i].email)===normEmail(session.email)) return users[i]; }
-        clearSession(); return null;
-      }
+      function getCurrentUser(){ return currentUser; }
+      function userName(user){ return user && user.user_metadata && user.user_metadata.full_name || user && user.email || ""; }
       function updateAuthUI(){
         var user = getCurrentUser();
         document.body.classList.toggle("logged-in", !!user);
         var nameEls = document.querySelectorAll(".user-name-text");
-        for(var i=0;i<nameEls.length;i++) nameEls[i].textContent = user ? (user.name || user.email) : "";
+        for(var i=0;i<nameEls.length;i++) nameEls[i].textContent = user ? userName(user) : "";
         renderMyApplications();
+      }
+
+      function mapApplication(row){
+        return {
+          id:row.id, animalId:row.animal_id, animalName:row.animal_name,
+          animalImage:row.animal_image, animalAlt:row.animal_alt,
+          applicantName:row.applicant_name, applicantEmail:row.applicant_email,
+          contactEmail:row.contact_email, phone:row.phone, address:row.address,
+          reason:row.reason, status:row.status, submittedAt:row.submitted_at
+        };
+      }
+      function loadApplications(){
+        if(!supabaseClient || !currentUser) return Promise.resolve();
+        applicationsLoading = true;
+        applicationsError = "";
+        renderMyApplications();
+        return supabaseClient.from("adoption_applications").select("*")
+          .order("submitted_at", { ascending:false })
+          .then(function(result){
+            if(result.error) throw result.error;
+            applications = (result.data || []).map(mapApplication);
+            applicationsError = "";
+          })
+          .catch(function(error){
+            console.error("Could not load adoption applications.", error);
+            applicationsError = "We couldn't load your applications. Please refresh and try again.";
+          })
+          .then(function(){
+            applicationsLoading = false;
+            renderMyApplications();
+          });
+      }
+      function initializeBackend(){
+        if(!supabaseClient){
+          authReady = true;
+          updateAuthUI();
+          handleRoute();
+          return;
+        }
+        supabaseClient.auth.onAuthStateChange(function(event, session){
+          currentUser = session ? session.user : null;
+          authReady = true;
+          applications = [];
+          applicationsError = "";
+          updateAuthUI();
+          window.setTimeout(function(){ if(currentUser) loadApplications(); }, 0);
+          if(event === "PASSWORD_RECOVERY"){
+            document.getElementById("login-form").style.display="none";
+            document.getElementById("register-form").style.display="none";
+            document.getElementById("recovery-form").style.display="grid";
+            document.getElementById("auth-title").textContent="Reset your password";
+            document.getElementById("auth-sub").textContent="Choose a new password for your account.";
+            openModal("auth-modal");
+          } else if(currentUser && (location.hash === "#login" || location.hash === "#register")){
+            setHash("#my-applications");
+          } else {
+            handleRoute();
+          }
+        });
       }
 
       function openModal(id){
@@ -2117,9 +2195,14 @@
         var isReg = mode === "register";
         document.getElementById("login-form").style.display = isReg ? "none" : "grid";
         document.getElementById("register-form").style.display = isReg ? "grid" : "none";
-        document.getElementById("auth-title").textContent = isReg ? "Create a Demo Account" : "Login";
-        document.getElementById("auth-sub").textContent = isReg ? "Register a demo account to save and track adoption applications on this browser." : "Welcome back! Log in to continue your adoption journey.";
+        document.getElementById("recovery-form").style.display = "none";
+        document.getElementById("auth-title").textContent = isReg ? "Create an Account" : "Login";
+        document.getElementById("auth-sub").textContent = isReg ? "Create an account to save and track your adoption applications." : "Welcome back! Log in to continue your adoption journey.";
         clearAuthMessages();
+        if(!supabaseClient){
+          document.getElementById(isReg ? "register-general-error" : "login-general-error").textContent =
+            "Account services are not configured yet. Follow SUPABASE_SETUP.md to connect this page.";
+        }
         openModal("auth-modal");
       }
       function clearAuthMessages(){
@@ -2131,8 +2214,10 @@
 
       function handleRoute(){
         var hash = location.hash || "#home";
+        if(hash.indexOf("#access_token=") === 0 || hash.indexOf("#error=") === 0) return;
         var am = hash.match(/^#animal\/([a-z0-9-]+)$/i);
         var dm = hash.match(/^#adopt\/([a-z0-9-]+)$/i);
+        if(!authReady && dm) return;
         // close mobile menu if open
         var mobileMenu = document.getElementById("mobileMenu");
         var hamburger = document.querySelector(".hamburger");
@@ -2191,8 +2276,7 @@
         }
         var user = getCurrentUser();
         if(!user){ setPendingAdopt(animalId); showToast("Please log in or register to adopt " + animal.name + "."); setHash("#login"); return; }
-        var apps = getApps();
-        for(var i=0;i<apps.length;i++){ if(normEmail(apps[i].applicantEmail)===normEmail(user.email) && apps[i].animalId===animalId){ showToast("You already submitted an application for " + animal.name + ". You can view it in My Applications."); setHash("#my-applications"); return; } }
+        for(var i=0;i<applications.length;i++){ if(applications[i].animalId===animalId){ showToast("You already submitted an application for " + animal.name + ". You can view it in My Applications."); setHash("#my-applications"); return; } }
         openAdoptModal(animalId, user);
       }
       function openAdoptModal(animalId, user){
@@ -2201,7 +2285,7 @@
         document.getElementById("adopt-animal-photo").alt=a.alt;
         document.getElementById("adopt-animal-name").textContent=a.name;
         document.getElementById("adopt-animal-meta").textContent=a.age + " \u2022 " + a.species + " \u2022 " + a.breed + " \u2022 " + a.gender;
-        document.getElementById("adopt-name").value = user.name || "";
+        document.getElementById("adopt-name").value = userName(user);
         document.getElementById("adopt-email").value = user.email || "";
         document.getElementById("adopt-phone").value=""; document.getElementById("adopt-address").value=""; document.getElementById("adopt-reason").value="";
         clearAdoptErrors();
@@ -2229,19 +2313,97 @@
         if(address.length<6) err("adopt-address-error","Please enter your address.","adopt-address");
         if(reason.length<15) err("adopt-reason-error","Please tell us a bit more (at least 15 characters).","adopt-reason");
         if(!ok) return;
-        var apps=getApps();
-        for(var i=0;i<apps.length;i++){ if(normEmail(apps[i].applicantEmail)===normEmail(user.email) && apps[i].animalId===animalId){ document.getElementById("adopt-general-error").textContent="You have already submitted an application for " + animal.name + "."; return; } }
-        apps.push({ id:"app_"+Date.now()+"_"+Math.random().toString(36).slice(2,8), animalId:animal.id, animalName:animal.name, animalImage:animal.image, animalAlt:animal.alt, applicantName:name, applicantEmail:normEmail(user.email), contactEmail:email, phone:phone, address:address, reason:reason, status:"Submitted", submittedAt:new Date().toISOString() });
-        if(!storeOrWarn()){ document.getElementById("adopt-general-error").textContent="Browser storage is unavailable, so this demo application cannot be saved."; return; }
-        if(!saveApps(apps)){ document.getElementById("adopt-general-error").textContent="Could not save your application in this browser. Please check your browser storage settings."; return; }
-        clearPendingAdopt(); closeModal("adopt-modal"); setHash("#my-applications"); renderMyApplications(); showToast("Application submitted for " + animal.name + "! We'll be in touch soon.");
+        if(!supabaseClient){ document.getElementById("adopt-general-error").textContent="Application storage is not configured. Follow SUPABASE_SETUP.md to connect this page."; return; }
+        for(var i=0;i<applications.length;i++){ if(applications[i].animalId===animalId){ document.getElementById("adopt-general-error").textContent="You have already submitted an application for " + animal.name + "."; return; } }
+        var submitButton=document.querySelector("#adopt-form button[type='submit']");
+        submitButton.disabled=true;
+        supabaseClient.from("adoption_applications").insert({
+          applicant_id:user.id,
+          applicant_name:name,
+          applicant_email:normEmail(user.email),
+          contact_email:normEmail(email),
+          animal_id:animal.id,
+          animal_name:animal.name,
+          animal_image:animal.image,
+          animal_alt:animal.alt,
+          phone:phone,
+          address:address,
+          reason:reason
+        }).select("*").single().then(function(result){
+          if(result.error){
+            if(result.error.code==="23505"){
+              document.getElementById("adopt-general-error").textContent="You have already submitted an application for " + animal.name + ".";
+              return;
+            }
+            throw result.error;
+          }
+          applications.unshift(mapApplication(result.data));
+          clearPendingAdopt();
+          closeModal("adopt-modal");
+          setHash("#my-applications");
+          renderMyApplications();
+          showToast("Application submitted for " + animal.name + "! We'll be in touch soon.");
+        }).catch(function(error){
+          console.error("Could not save adoption application.", error);
+          document.getElementById("adopt-general-error").textContent="We couldn't save your application. Please try again.";
+        }).then(function(){
+          submitButton.disabled=false;
+        });
       });
 
-      /* ---------- Auth (demo/localStorage) ---------- */
+      document.getElementById("recovery-form").addEventListener("submit", function(e){
+        e.preventDefault();
+        var password=document.getElementById("recovery-password").value;
+        var confirm=document.getElementById("recovery-confirm").value;
+        setFieldError("recovery-password-error","");
+        setFieldError("recovery-confirm-error","");
+        setFieldError("recovery-general-error","");
+        var valid=true;
+        if(password.length<6){ setFieldError("recovery-password-error","Password must be at least 6 characters.","recovery-password"); valid=false; }
+        if(password!==confirm){ setFieldError("recovery-confirm-error","Passwords do not match.","recovery-confirm"); valid=false; }
+        if(!valid) return;
+        var submitButton=document.querySelector("#recovery-form button[type='submit']");
+        submitButton.disabled=true;
+        supabaseClient.auth.updateUser({ password:password }).then(function(result){
+          if(result.error) throw result.error;
+          currentUser=result.data.user;
+          document.getElementById("recovery-form").reset();
+          updateAuthUI();
+          closeModal("auth-modal");
+          showToast("Your password has been updated.");
+          setHash("#my-applications");
+        }).catch(function(error){
+          console.error("Password update failed.", error);
+          setFieldError("recovery-general-error",error.message || "We couldn't update your password. Please try again.");
+        }).then(function(){
+          submitButton.disabled=false;
+        });
+      });
+
+      /* ---------- Supabase Auth ---------- */
       function setFieldError(id,msg,inputId){ var el=document.getElementById(id); if(el) el.textContent=msg||""; if(inputId){ var inp=document.getElementById(inputId); if(inp) inp.classList.toggle("invalid", !!msg); } }
       document.getElementById("show-register").addEventListener("click", function(){ setHash("#register"); });
       document.getElementById("show-login").addEventListener("click", function(){ setHash("#login"); });
-      document.getElementById("forgot-toggle").addEventListener("click", function(){ document.getElementById("forgot-panel").classList.toggle("show"); });
+      document.getElementById("forgot-toggle").addEventListener("click", function(){
+        var email=document.getElementById("login-email").value.trim();
+        var panel=document.getElementById("forgot-panel");
+        panel.classList.add("show");
+        if(!supabaseClient){
+          setFieldError("login-general-error","Password recovery is unavailable until Supabase is configured.");
+          return;
+        }
+        if(!validEmail(email)){
+          setFieldError("login-email-error","Enter your email address above first.","login-email");
+          return;
+        }
+        supabaseClient.auth.resetPasswordForEmail(normEmail(email)).then(function(result){
+          if(result.error) throw result.error;
+          document.getElementById("login-general-error").textContent="If an account exists for this address, a password reset email is on its way.";
+        }).catch(function(error){
+          console.error("Could not request password reset.", error);
+          setFieldError("login-general-error","We couldn't send a reset email. Please try again.");
+        });
+      });
 
       document.getElementById("register-form").addEventListener("submit", function(e){
         e.preventDefault(); clearAuthMessages();
@@ -2257,14 +2419,33 @@
         if(!confirm){ setFieldError("register-confirm-error","Please confirm your password.","register-confirm"); ok=false; }
         else if(password!==confirm){ setFieldError("register-confirm-error","Passwords do not match.","register-confirm"); ok=false; }
         if(!ok) return;
-        var users=getUsers();
-        for(var i=0;i<users.length;i++){ if(normEmail(users[i].email)===normEmail(email)){ setFieldError("register-email-error","An account with this email already exists. Please log in.","register-email"); return; } }
-        users.push({ name:name, email:normEmail(email), password:password, createdAt:new Date().toISOString() });
-        if(!storeOrWarn()){ setFieldError("register-general-error","Browser storage is unavailable, so this demo account cannot be saved."); return; }
-        if(!saveUsers(users)){ setFieldError("register-general-error","Could not save your account in this browser. Please check storage settings."); return; }
-        document.getElementById("register-success").textContent = "Demo account created! Redirecting you to login...";
-        document.getElementById("register-form").reset();
-        setTimeout(function(){ setHash("#login"); var le=document.getElementById("login-email"); if(le) le.value=normEmail(email); var lp=document.getElementById("login-password"); if(lp) lp.focus(); showToast("Registration successful. Please log in."); }, 900);
+        if(!supabaseClient){ setFieldError("register-general-error","Account services are not configured. Follow SUPABASE_SETUP.md to connect this page."); return; }
+        var submitButton=document.querySelector("#register-form button[type='submit']");
+        submitButton.disabled=true;
+        supabaseClient.auth.signUp({
+          email:normEmail(email),
+          password:password,
+          options:{ data:{ full_name:name } }
+        }).then(function(result){
+          if(result.error) throw result.error;
+          document.getElementById("register-form").reset();
+          if(result.data.session){
+            currentUser=result.data.user;
+            updateAuthUI();
+            showToast("Account created. Welcome, " + name + "!");
+            var pending=getPendingAdopt();
+            if(pending && ANIMALS[pending]){ clearPendingAdopt(); setHash("#adopt/"+pending); }
+            else setHash("#my-applications");
+          } else {
+            document.getElementById("register-success").textContent =
+              "Account created. Check your inbox, including spam, to confirm your email before logging in.";
+          }
+        }).catch(function(error){
+          console.error("Registration failed.", error);
+          setFieldError("register-general-error",error.message || "We couldn't create your account. Please try again.");
+        }).then(function(){
+          submitButton.disabled=false;
+        });
       });
 
       document.getElementById("login-form").addEventListener("submit", function(e){
@@ -2276,19 +2457,42 @@
         else if(!validEmail(email)){ setFieldError("login-email-error","Please enter a valid email address.","login-email"); ok=false; }
         if(!password){ setFieldError("login-password-error","Please enter your password.","login-password"); ok=false; }
         if(!ok) return;
-        var users=getUsers(); var found=null;
-        for(var i=0;i<users.length;i++){ if(normEmail(users[i].email)===normEmail(email)){ found=users[i]; break; } }
-        if(!found || found.password !== password){ setFieldError("login-general-error","Incorrect email or password. Please try again."); return; }
-        setSession({ email: found.email, name: found.name });
-        updateAuthUI();
-        document.getElementById("login-form").reset();
-        showToast("Welcome back, " + (found.name || "friend") + "!");
-        var pending=getPendingAdopt();
-        if(pending && ANIMALS[pending]){ clearPendingAdopt(); setHash("#adopt/"+pending); }
-        else { setHash("#my-applications"); }
+        if(!supabaseClient){ setFieldError("login-general-error","Account services are not configured. Follow SUPABASE_SETUP.md to connect this page."); return; }
+        var submitButton=document.querySelector("#login-form button[type='submit']");
+        submitButton.disabled=true;
+        supabaseClient.auth.signInWithPassword({ email:normEmail(email), password:password }).then(function(result){
+          if(result.error) throw result.error;
+          currentUser=result.data.user;
+          updateAuthUI();
+          document.getElementById("login-form").reset();
+          showToast("Welcome back, " + userName(currentUser) + "!");
+          var pending=getPendingAdopt();
+          if(pending && ANIMALS[pending]){ clearPendingAdopt(); setHash("#adopt/"+pending); }
+          else setHash("#my-applications");
+        }).catch(function(error){
+          console.error("Login failed.", error);
+          setFieldError("login-general-error",error.message || "We couldn't sign you in. Check your email and password.");
+        }).then(function(){
+          submitButton.disabled=false;
+        });
       });
 
-      function handleLogout(){ clearSession(); clearPendingAdopt(); updateAuthUI(); closeAllModals(); showToast("You have been logged out."); setHash("#home"); }
+      function handleLogout(){
+        if(!supabaseClient){ showToast("Account services are not configured.", "error"); return; }
+        supabaseClient.auth.signOut().then(function(result){
+          if(result.error) throw result.error;
+          currentUser=null;
+          applications=[];
+          clearPendingAdopt();
+          updateAuthUI();
+          closeAllModals();
+          showToast("You have been logged out.");
+          setHash("#home");
+        }).catch(function(error){
+          console.error("Logout failed.", error);
+          showToast("We couldn't log you out. Please try again.", "error");
+        });
+      }
       document.getElementById("logout-btn-desktop").addEventListener("click", handleLogout);
       document.getElementById("logout-btn-mobile").addEventListener("click", handleLogout);
 
@@ -2303,8 +2507,11 @@
         if(!guest||!authed||!list) return;
         if(!user){ guest.style.display="block"; authed.style.display="none"; list.innerHTML=""; return; }
         guest.style.display="none"; authed.style.display="block";
-        welcome.textContent = "Signed in as " + (user.name || user.email) + " (" + user.email + ")";
-        var apps=getApps().filter(function(a){ return normEmail(a.applicantEmail)===normEmail(user.email); });
+        welcome.textContent = "Signed in as " + userName(user) + " (" + user.email + ")";
+        document.getElementById("apps-error").textContent=applicationsError;
+        document.getElementById("apps-loading").style.display=applicationsLoading ? "block" : "none";
+        if(applicationsLoading || applicationsError){ list.innerHTML=""; empty.style.display="none"; return; }
+        var apps=applications.slice();
         apps.sort(function(a,b){ return String(b.submittedAt||"").localeCompare(String(a.submittedAt||"")); });
         if(!apps.length){ list.innerHTML=""; empty.style.display="block"; return; }
         empty.style.display="none";
@@ -2350,6 +2557,7 @@
 
       wireCards();
       updateAuthUI();
+      initializeBackend();
       handleRoute();
 
 

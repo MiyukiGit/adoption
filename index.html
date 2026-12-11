@@ -1109,6 +1109,162 @@
       .footer-brand i { font-size: 1.8rem; }
     }
 
+    /* ---------- Auth / app UI ---------- */
+    .nav-account { display:flex; align-items:center; gap:12px; }
+    .user-menu { display:none; align-items:center; gap:12px; }
+    .user-greeting { color: var(--teal); font-weight:600; font-size:.9rem; display:flex; align-items:center; gap:8px; }
+    .user-greeting i { color: var(--orange); font-size:1.1rem; }
+    .btn-sm { padding: 9px 16px; font-size:.84rem; }
+    .nav-auth-only { display:none !important; }
+    body.logged-in .nav-auth-only { display:inline-flex !important; }
+    body.logged-in #login-btn-desktop,
+    body.logged-in #login-btn-mobile { display:none !important; }
+    body.logged-in #user-menu-desktop { display:flex; }
+    body.logged-in #user-menu-mobile { display:block; }
+    .mobile-user { display:none; padding: 10px 4px 0; border-top:1px solid var(--border); margin-top:8px; }
+    .mobile-user-greeting { color: var(--teal); font-weight:600; margin-bottom:10px; display:flex; align-items:center; gap:8px; }
+    .mobile-user-greeting i { color: var(--orange); }
+    .mobile-user .btn { width:100%; }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(61,58,54,.45);
+      display: none; align-items: center; justify-content: center;
+      padding: 24px; z-index: 500; overflow-y: auto;
+    }
+    .modal-overlay.open { display:flex; }
+    .modal {
+      background: #fff; border-radius: 24px; width: min(100%, 920px);
+      box-shadow: 0 30px 80px rgba(61,58,54,.25); position: relative;
+      margin: auto; animation: modalIn .28s ease;
+    }
+    .modal.modal-sm { width: min(100%, 520px); }
+    .modal.modal-md { width: min(100%, 760px); }
+    @keyframes modalIn { from { opacity:0; transform: translateY(16px) scale(.98);} to { opacity:1; transform:none;} }
+    .modal-header {
+      display:flex; align-items:flex-start; justify-content:space-between; gap:16px;
+      padding: 22px 24px 0;
+    }
+    .modal-header h3 { font-size: 1.5rem; margin:0; }
+    .modal-close {
+      width:42px; height:42px; border:none; background: var(--cream); color: var(--teal);
+      border-radius: 50%; cursor:pointer; font-size:1.1rem; flex-shrink:0;
+      display:grid; place-items:center; transition: background-color .2s ease, color .2s ease;
+    }
+    .modal-close:hover { background: #FBE8D6; color: var(--orange); }
+    .modal-body { padding: 20px 24px 26px; }
+    .modal-back {
+      display:inline-flex; align-items:center; gap:8px; background:none; border:none;
+      color: var(--teal); font-weight:600; cursor:pointer; padding:0; margin-bottom:14px;
+      font-size:.92rem;
+    }
+    .modal-back:hover { color: var(--orange); }
+
+    /* Details */
+    .details-grid { display:grid; grid-template-columns: 1.05fr 1fr; gap:28px; align-items:start; }
+    .details-photo { width:100%; aspect-ratio: 4/3.6; object-fit:cover; border-radius: 20px; background: var(--cream); }
+    .details-name { font-size: 2rem; margin-bottom:8px; }
+    .details-meta { list-style:none; display:grid; gap:10px; margin: 16px 0; }
+    .details-meta li { display:flex; gap:10px; align-items:center; color: var(--muted); }
+    .details-meta i { width:18px; text-align:center; color: var(--orange); }
+    .details-desc { color: var(--text); margin: 14px 0 18px; line-height:1.75; }
+    .details-actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:18px; }
+    .details-note { margin-top:12px; font-size:.88rem; color: var(--muted); min-height:1.2em; }
+    .details-note.error { color: #B02E2E; }
+
+    /* Forms */
+    .form-stack { display:grid; gap:12px; }
+    .field-label { font-size:.8rem; font-weight:600; color: var(--text); margin-bottom:5px; display:block; }
+    .input-wrap { position:relative; }
+    .input-wrap input, .input-wrap textarea, .input-wrap select {
+      width:100%; border:1.5px solid var(--border); border-radius: 12px; background:#fff;
+      padding: 12px 14px; font-family: var(--font-body); font-size:.93rem; color: var(--text);
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+    .input-wrap textarea { min-height: 110px; resize: vertical; }
+    .input-wrap input:focus, .input-wrap textarea:focus {
+      border-color: var(--orange); box-shadow: 0 0 0 4px rgba(242,140,56,.14); outline:none;
+    }
+    .input-wrap input.invalid, .input-wrap textarea.invalid { border-color:#C23B3B; }
+    .form-msg { font-size:.86rem; min-height: 1.2em; margin-top:4px; }
+    .form-msg.error { color:#B02E2E; }
+    .form-msg.success { color: var(--green-text); }
+    .form-footer { margin-top:16px; display:grid; gap:12px; }
+    .form-alt { font-size:.88rem; color: var(--muted); text-align:center; }
+    .form-alt button, .text-btn {
+      background:none; border:none; color: var(--orange); font-weight:700; cursor:pointer;
+      padding:0; font:inherit; text-decoration:underline; text-underline-offset:3px;
+    }
+    .form-alt button:hover, .text-btn:hover { color: var(--orange-hover); }
+    .form-note {
+      font-size:.78rem; color: var(--muted); background: var(--cream); border-radius: 10px;
+      padding: 10px 12px; line-height:1.6;
+    }
+    .forgot-panel {
+      display:none; margin-top:10px; padding:12px 14px; background:#FFF8F0; border:1px solid var(--border);
+      border-radius: 12px; color: var(--muted); font-size:.86rem; line-height:1.65;
+    }
+    .forgot-panel.show { display:block; }
+
+    /* Adoption summary */
+    .adopt-summary {
+      display:flex; gap:14px; align-items:center; background: var(--cream); border-radius: 16px;
+      padding: 12px; margin-bottom: 18px;
+    }
+    .adopt-summary img { width:84px; height:84px; object-fit:cover; border-radius: 12px; flex-shrink:0; }
+    .adopt-summary h4 { font-size:1.1rem; margin-bottom:3px; }
+    .adopt-summary p { font-size:.85rem; color: var(--muted); margin:0; }
+    .form-row-2 { display:grid; grid-template-columns: 1fr 1fr; gap:12px; }
+
+    /* Applications */
+    .apps-grid { display:grid; gap:18px; margin-top:24px; }
+    .app-card {
+      background:#fff; border:1px solid rgba(232,220,207,.8); border-radius: 18px;
+      box-shadow: var(--card-shadow); padding: 18px; display:grid; grid-template-columns: 110px 1fr; gap:18px; align-items:start;
+    }
+    .app-card img { width:110px; height:110px; object-fit:cover; border-radius: 14px; background: var(--cream); }
+    .app-card h3 { font-size:1.15rem; margin-bottom:4px; }
+    .app-meta { display:flex; flex-wrap:wrap; gap:8px 14px; font-size:.84rem; color: var(--muted); margin: 8px 0 10px; }
+    .app-meta span { display:inline-flex; align-items:center; gap:6px; }
+    .app-meta i { color: var(--orange); }
+    .status-submitted { background: #E8F1FB; color: #245C94; }
+    .status-submitted::before { background: #3B82C4; }
+    .app-details { font-size:.86rem; color: var(--muted); line-height:1.7; }
+    .app-details strong { color: var(--text); }
+    .apps-empty {
+      padding: 28px 20px; background: #fff; border: 2px dashed var(--border); border-radius: 16px;
+      color: var(--muted); text-align:center;
+    }
+    .apps-empty i { font-size:1.8rem; color: var(--orange); display:block; margin-bottom:10px; }
+    .apps-login-prompt { display:flex; gap:12px; flex-wrap:wrap; margin-top:14px; justify-content:center; }
+
+    /* Toast */
+    .site-toast {
+      position: fixed; left:50%; bottom: 24px; transform: translateX(-50%) translateY(16px);
+      background: #2F6F66; color:#fff; padding: 14px 20px; border-radius: 14px;
+      box-shadow: 0 16px 30px rgba(61,58,54,.22); z-index: 700; opacity:0; pointer-events:none;
+      transition: opacity .25s ease, transform .25s ease; max-width: min(560px, calc(100vw - 32px));
+      font-size:.92rem; line-height:1.5;
+    }
+    .site-toast.show { opacity:1; transform: translateX(-50%) translateY(0); }
+    .site-toast.error { background: #B94A3A; }
+
+    @media (max-width: 767px) {
+      .modal-header, .modal-body { padding-left: 18px; padding-right: 18px; }
+      .details-grid { grid-template-columns: 1fr; }
+      .details-photo { aspect-ratio: 4/3; }
+      .form-row-2 { grid-template-columns: 1fr; gap:0; }
+      .app-card { grid-template-columns: 1fr; }
+      .app-card img { width:100%; height: 200px; }
+      .nav-account { gap: 8px; }
+      .user-menu { display:none !important; }
+    }
+    @media (min-width: 768px) and (max-width: 1023px) {
+      .user-menu { display:none !important; }
+      body.logged-in #user-menu-desktop { display:none !important; }
+      body.logged-in #user-menu-mobile { display:block; }
+    }
+
     /* ---------- Animation helpers ---------- */
     .paw-trail {
       position: fixed;
@@ -1212,12 +1368,19 @@
         <a href="#animals">Available Animals</a>
         <a href="#about">About Us</a>
         <a href="#contact">Contact</a>
+        <a href="#my-applications" class="nav-auth-only" id="nav-myapps-desktop">My Applications</a>
       </nav>
 
-      <a class="btn btn-primary login-btn" href="#contact">
-        <i class="fa-solid fa-user" aria-hidden="true"></i>
-        Login / Register
-      </a>
+      <div class="nav-account" id="nav-account-desktop">
+        <a class="btn btn-primary login-btn" id="login-btn-desktop" href="#login">
+          <i class="fa-solid fa-user" aria-hidden="true"></i>
+          Login / Register
+        </a>
+        <div class="user-menu" id="user-menu-desktop">
+          <span class="user-greeting" id="user-greeting-desktop"><i class="fa-solid fa-circle-user" aria-hidden="true"></i> <span class="user-name-text"></span></span>
+          <button class="btn btn-outline btn-sm logout-btn" id="logout-btn-desktop" type="button">Logout</button>
+        </div>
+      </div>
 
       <button class="hamburger" id="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
         <i class="fa-solid fa-bars" aria-hidden="true"></i>
@@ -1230,10 +1393,15 @@
         <a href="#animals">Available Animals</a>
         <a href="#about">About Us</a>
         <a href="#contact">Contact</a>
-        <a class="btn btn-primary" href="#contact">
+        <a href="#my-applications" class="nav-auth-only" id="nav-myapps-mobile">My Applications</a>
+        <a class="btn btn-primary" id="login-btn-mobile" href="#login">
           <i class="fa-solid fa-user" aria-hidden="true"></i>
           Login / Register
         </a>
+        <div class="mobile-user" id="user-menu-mobile">
+          <p class="mobile-user-greeting"><i class="fa-solid fa-circle-user" aria-hidden="true"></i> Hi, <span class="user-name-text"></span></p>
+          <button class="btn btn-outline logout-btn" id="logout-btn-mobile" type="button">Logout</button>
+        </div>
       </div>
     </nav>
   </header>
@@ -1351,7 +1519,7 @@
         <p class="results-count" id="results-count" aria-live="polite">Showing 6 animals</p>
 
         <div class="animal-grid" id="animal-grid">
-          <article class="animal-card" data-name="Milo" data-type="cat" data-age="2 years" data-breed="domestic shorthair" data-gender="male">
+          <article class="animal-card" id="animal-milo" data-animal-id="milo" data-name="Milo" data-type="cat" data-age="2 years" data-breed="domestic shorthair" data-gender="male">
             <div class="card-photo">
               <img src="https://images.unsplash.com/photo-1574158622682-e40e69881006?auto=format&fit=crop&w=800&q=80" alt="Milo, a brown tabby cat with bright green eyes" loading="lazy" />
             </div>
@@ -1366,13 +1534,13 @@
               </ul>
               <span class="status status-available">Available</span>
               <div class="card-actions">
-                <a class="btn btn-outline" href="#">View Details</a>
-                <a class="btn btn-primary" href="#">Adopt Me</a>
+                <button class="btn btn-outline js-view-details" type="button">View Details</button>
+                <button class="btn btn-primary js-adopt-me" type="button">Adopt Me</button>
               </div>
             </div>
           </article>
 
-          <article class="animal-card" data-name="Bella" data-type="dog" data-age="3 years" data-breed="golden retriever" data-gender="female">
+          <article class="animal-card" id="animal-bella" data-animal-id="bella" data-name="Bella" data-type="dog" data-age="3 years" data-breed="golden retriever" data-gender="female">
             <div class="card-photo">
               <img src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=800&q=80" alt="Bella, a cheerful golden retriever with a happy smile" loading="lazy" />
             </div>
@@ -1387,13 +1555,13 @@
               </ul>
               <span class="status status-pending">Pending</span>
               <div class="card-actions">
-                <a class="btn btn-outline" href="#">View Details</a>
-                <a class="btn btn-primary" href="#">Adopt Me</a>
+                <button class="btn btn-outline js-view-details" type="button">View Details</button>
+                <button class="btn btn-primary js-adopt-me" type="button">Adopt Me</button>
               </div>
             </div>
           </article>
 
-          <article class="animal-card" data-name="Luna" data-type="cat" data-age="1 year" data-breed="ragdoll" data-gender="female">
+          <article class="animal-card" id="animal-luna" data-animal-id="luna" data-name="Luna" data-type="cat" data-age="1 year" data-breed="ragdoll" data-gender="female">
             <div class="card-photo">
               <img src="https://images.unsplash.com/photo-1495360010541-f48722b34f7d?auto=format&fit=crop&w=800&q=80" alt="Luna, a fluffy ragdoll cat with soft blue eyes" loading="lazy" />
             </div>
@@ -1408,13 +1576,13 @@
               </ul>
               <span class="status status-available">Available</span>
               <div class="card-actions">
-                <a class="btn btn-outline" href="#">View Details</a>
-                <a class="btn btn-primary" href="#">Adopt Me</a>
+                <button class="btn btn-outline js-view-details" type="button">View Details</button>
+                <button class="btn btn-primary js-adopt-me" type="button">Adopt Me</button>
               </div>
             </div>
           </article>
 
-          <article class="animal-card" data-name="Charlie" data-type="dog" data-age="4 years" data-breed="beagle" data-gender="male">
+          <article class="animal-card" id="animal-charlie" data-animal-id="charlie" data-name="Charlie" data-type="dog" data-age="4 years" data-breed="beagle" data-gender="male">
             <div class="card-photo">
               <img src="https://images.unsplash.com/photo-1505628346881-b72b27e84530?auto=format&fit=crop&w=800&q=80" alt="Charlie, a beagle with floppy ears sitting outdoors" loading="lazy" />
             </div>
@@ -1429,13 +1597,13 @@
               </ul>
               <span class="status status-available">Available</span>
               <div class="card-actions">
-                <a class="btn btn-outline" href="#">View Details</a>
-                <a class="btn btn-primary" href="#">Adopt Me</a>
+                <button class="btn btn-outline js-view-details" type="button">View Details</button>
+                <button class="btn btn-primary js-adopt-me" type="button">Adopt Me</button>
               </div>
             </div>
           </article>
 
-          <article class="animal-card" data-name="Cleo" data-type="cat" data-age="3 years" data-breed="persian" data-gender="female">
+          <article class="animal-card" id="animal-cleo" data-animal-id="cleo" data-name="Cleo" data-type="cat" data-age="3 years" data-breed="persian" data-gender="female">
             <div class="card-photo">
               <img src="https://images.unsplash.com/photo-1592194996308-7b43878e84a6?auto=format&fit=crop&w=800&q=80" alt="Cleo, a long-haired Persian cat resting on a sofa" loading="lazy" />
             </div>
@@ -1450,13 +1618,13 @@
               </ul>
               <span class="status status-pending">Pending</span>
               <div class="card-actions">
-                <a class="btn btn-outline" href="#">View Details</a>
-                <a class="btn btn-primary" href="#">Adopt Me</a>
+                <button class="btn btn-outline js-view-details" type="button">View Details</button>
+                <button class="btn btn-primary js-adopt-me" type="button">Adopt Me</button>
               </div>
             </div>
           </article>
 
-          <article class="animal-card" data-name="Max" data-type="dog" data-age="2 years" data-breed="labrador retriever" data-gender="male">
+          <article class="animal-card" id="animal-max" data-animal-id="max" data-name="Max" data-type="dog" data-age="2 years" data-breed="labrador retriever" data-gender="male">
             <div class="card-photo">
               <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=800&q=80" alt="Max, a friendly labrador retriever looking at the camera" loading="lazy" />
             </div>
@@ -1471,8 +1639,8 @@
               </ul>
               <span class="status status-available">Available</span>
               <div class="card-actions">
-                <a class="btn btn-outline" href="#">View Details</a>
-                <a class="btn btn-primary" href="#">Adopt Me</a>
+                <button class="btn btn-outline js-view-details" type="button">View Details</button>
+                <button class="btn btn-primary js-adopt-me" type="button">Adopt Me</button>
               </div>
             </div>
           </article>
@@ -1549,6 +1717,43 @@
             <i class="fa-solid fa-house step-icon" aria-hidden="true"></i>
           </li>
         </ol>
+      </div>
+    </section>
+
+    <!-- ================= MY APPLICATIONS ================= -->
+    <section class="section section-cream" id="my-applications" aria-labelledby="myapps-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="myapps-title">
+              <i class="fa-solid fa-paw" aria-hidden="true"></i>
+              My Applications
+            </h2>
+            <p class="section-sub">Track the adoption applications you've submitted in this demo.</p>
+          </div>
+        </div>
+
+        <div id="myapps-guest" class="apps-empty">
+          <i class="fa-solid fa-folder-open" aria-hidden="true"></i>
+          <h3 style="margin-bottom:6px;">Please log in to view your applications</h3>
+          <p>Your submitted demo applications will appear here after you log in.</p>
+          <div class="apps-login-prompt">
+            <a class="btn btn-primary" href="#login" id="myapps-login-link"><i class="fa-solid fa-user" aria-hidden="true"></i> Login / Register</a>
+          </div>
+        </div>
+
+        <div id="myapps-authed" style="display:none;">
+          <p class="section-sub" id="myapps-welcome" style="margin-top:-10px; margin-bottom: 8px;"></p>
+          <div class="apps-grid" id="apps-list"></div>
+          <div id="apps-empty" class="apps-empty" style="display:none;">
+            <i class="fa-regular fa-heart" aria-hidden="true"></i>
+            <h3 style="margin-bottom:6px;">No applications yet</h3>
+            <p>When you apply to adopt an animal, your application will show up here.</p>
+            <div class="apps-login-prompt">
+              <a class="btn btn-primary" href="#animals">Browse Animals <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1632,6 +1837,168 @@
     </section>
   </main>
 
+  <!-- ================= MODALS ================= -->
+  <div class="modal-overlay" id="details-modal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="details-title">
+      <div class="modal-header">
+        <div>
+          <button class="modal-back js-close-modal" type="button" data-modal="details-modal"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back</button>
+          <h3 id="details-title">Animal Details</h3>
+        </div>
+        <button class="modal-close js-close-modal" type="button" data-modal="details-modal" aria-label="Close details"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="details-grid">
+          <img class="details-photo" id="details-photo" src="" alt="" />
+          <div>
+            <h4 class="details-name" id="details-name"></h4>
+            <span class="status" id="details-status"></span>
+            <ul class="details-meta">
+              <li><i class="fa-regular fa-calendar" aria-hidden="true"></i> <span id="details-age"></span></li>
+              <li><i class="fa-solid fa-paw" aria-hidden="true"></i> <span id="details-species"></span></li>
+              <li><i class="fa-solid fa-dna" aria-hidden="true"></i> <span id="details-breed"></span></li>
+              <li><i class="fa-solid fa-venus-mars" aria-hidden="true"></i> <span id="details-gender"></span></li>
+            </ul>
+            <p class="details-desc" id="details-desc"></p>
+            <div class="details-actions">
+              <button class="btn btn-primary" id="details-adopt-btn" type="button">Adopt Me <span class="btn-arrow" aria-hidden="true">&rarr;</span></button>
+              <button class="btn btn-outline js-close-modal" type="button" data-modal="details-modal">Back to Animals</button>
+            </div>
+            <p class="details-note" id="details-note" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="auth-modal" aria-hidden="true">
+    <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+      <div class="modal-header">
+        <div>
+          <h3 id="auth-title">Login</h3>
+          <p class="section-sub" id="auth-sub" style="margin-top:6px;">Welcome back! Log in to continue your adoption journey.</p>
+        </div>
+        <button class="modal-close js-close-modal" type="button" data-modal="auth-modal" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      </div>
+      <div class="modal-body">
+        <form id="login-form" class="form-stack" novalidate>
+          <div>
+            <label class="field-label" for="login-email">Email</label>
+            <div class="input-wrap"><input id="login-email" type="email" autocomplete="email" placeholder="you@example.com" /></div>
+            <p class="form-msg error" id="login-email-error" aria-live="polite"></p>
+          </div>
+          <div>
+            <label class="field-label" for="login-password">Password</label>
+            <div class="input-wrap"><input id="login-password" type="password" autocomplete="current-password" placeholder="Your password" /></div>
+            <p class="form-msg error" id="login-password-error" aria-live="polite"></p>
+          </div>
+          <p class="form-msg error" id="login-general-error" aria-live="polite"></p>
+          <div class="form-footer">
+            <button class="btn btn-primary" type="submit" style="width:100%;">Login</button>
+            <div class="form-alt"><button type="button" id="forgot-toggle" class="text-btn">Forgot password?</button></div>
+            <div class="forgot-panel" id="forgot-panel">
+              <strong>Demo only:</strong> Real password recovery isn't available in this demo. Please create a new demo account or use the account details you registered with on this browser.
+            </div>
+            <p class="form-alt">Don't have an account? <button type="button" id="show-register">Register</button></p>
+            <p class="form-note"><strong>Demo notice:</strong> This is a frontend demonstration only. Accounts are stored locally in your browser for demo purposes and are not secure real authentication.</p>
+          </div>
+        </form>
+
+        <form id="register-form" class="form-stack" novalidate style="display:none;">
+          <div>
+            <label class="field-label" for="register-name">Full name</label>
+            <div class="input-wrap"><input id="register-name" type="text" autocomplete="name" placeholder="Your full name" /></div>
+            <p class="form-msg error" id="register-name-error" aria-live="polite"></p>
+          </div>
+          <div>
+            <label class="field-label" for="register-email">Email</label>
+            <div class="input-wrap"><input id="register-email" type="email" autocomplete="email" placeholder="you@example.com" /></div>
+            <p class="form-msg error" id="register-email-error" aria-live="polite"></p>
+          </div>
+          <div>
+            <label class="field-label" for="register-password">Password</label>
+            <div class="input-wrap"><input id="register-password" type="password" autocomplete="new-password" placeholder="Create a password" /></div>
+            <p class="form-msg error" id="register-password-error" aria-live="polite"></p>
+          </div>
+          <div>
+            <label class="field-label" for="register-confirm">Confirm password</label>
+            <div class="input-wrap"><input id="register-confirm" type="password" autocomplete="new-password" placeholder="Confirm your password" /></div>
+            <p class="form-msg error" id="register-confirm-error" aria-live="polite"></p>
+          </div>
+          <p class="form-msg error" id="register-general-error" aria-live="polite"></p>
+          <p class="form-msg success" id="register-success" aria-live="polite"></p>
+          <div class="form-footer">
+            <button class="btn btn-primary" type="submit" style="width:100%;">Create Demo Account</button>
+            <p class="form-alt">Already have an account? <button type="button" id="show-login">Login</button></p>
+            <p class="form-note"><strong>Demo notice:</strong> This is a frontend demonstration only. Accounts are stored locally in your browser for demo purposes and are not secure real authentication.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="adopt-modal" aria-hidden="true">
+    <div class="modal modal-md" role="dialog" aria-modal="true" aria-labelledby="adopt-title">
+      <div class="modal-header">
+        <div>
+          <button class="modal-back" id="adopt-back" type="button"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back</button>
+          <h3 id="adopt-title">Adoption Application</h3>
+          <p class="section-sub" style="margin-top:6px;">Complete this form to apply for your chosen pet.</p>
+        </div>
+        <button class="modal-close js-close-modal" type="button" data-modal="adopt-modal" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="adopt-summary">
+          <img id="adopt-animal-photo" src="" alt="" />
+          <div>
+            <p style="font-size:.78rem; font-weight:700; color:var(--orange); text-transform:uppercase; letter-spacing:.04em; margin-bottom:4px;">Applying to adopt</p>
+            <h4 id="adopt-animal-name"></h4>
+            <p id="adopt-animal-meta"></p>
+          </div>
+        </div>
+
+        <form id="adopt-form" class="form-stack" novalidate>
+          <div class="form-row-2">
+            <div>
+              <label class="field-label" for="adopt-name">Full name</label>
+              <div class="input-wrap"><input id="adopt-name" type="text" autocomplete="name" placeholder="Your full name" /></div>
+              <p class="form-msg error" id="adopt-name-error" aria-live="polite"></p>
+            </div>
+            <div>
+              <label class="field-label" for="adopt-email">Email</label>
+              <div class="input-wrap"><input id="adopt-email" type="email" autocomplete="email" placeholder="you@example.com" /></div>
+              <p class="form-msg error" id="adopt-email-error" aria-live="polite"></p>
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div>
+              <label class="field-label" for="adopt-phone">Phone number</label>
+              <div class="input-wrap"><input id="adopt-phone" type="tel" autocomplete="tel" placeholder="e.g. +60 12 345 6789" /></div>
+              <p class="form-msg error" id="adopt-phone-error" aria-live="polite"></p>
+            </div>
+            <div>
+              <label class="field-label" for="adopt-address">Address</label>
+              <div class="input-wrap"><input id="adopt-address" type="text" autocomplete="street-address" placeholder="Your address" /></div>
+              <p class="form-msg error" id="adopt-address-error" aria-live="polite"></p>
+            </div>
+          </div>
+          <div>
+            <label class="field-label" for="adopt-reason">Why do you want to adopt this pet?</label>
+            <div class="input-wrap"><textarea id="adopt-reason" placeholder="Tell us a little about your home and why you'd be a great match..."></textarea></div>
+            <p class="form-msg error" id="adopt-reason-error" aria-live="polite"></p>
+          </div>
+          <p class="form-msg error" id="adopt-general-error" aria-live="polite"></p>
+          <div class="form-footer">
+            <button class="btn btn-primary" type="submit">Submit Application <span class="btn-arrow" aria-hidden="true">&rarr;</span></button>
+            <p class="form-note">This is a demo application. Your submission is saved locally in this browser only.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="site-toast" id="site-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
   <!-- ================= FOOTER ================= -->
   <footer class="site-footer">
     <div class="container">
@@ -1663,11 +2030,323 @@
     </div>
   </footer>
 
+
   <script>
     (function () {
       "use strict";
 
       var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      /* ===== App: demo auth + animal details + adoption (frontend only, localStorage) ===== */
+      var ANIMALS = {
+        milo:   { id:"milo",   name:"Milo",   age:"2 Years", species:"Cat", breed:"Domestic Shorthair", gender:"Male",   status:"Available", image:"https://images.unsplash.com/photo-1574158622682-e40e69881006?auto=format&fit=crop&w=1100&q=80", alt:"Milo, a brown tabby cat with bright green eyes", description:"Milo is a curious and affectionate tabby who loves sunny windowsills and gentle chin scratches. He settles in quickly and would make a wonderful companion for a calm, loving home." },
+        bella:  { id:"bella",  name:"Bella",  age:"3 Years", species:"Dog", breed:"Golden Retriever",    gender:"Female", status:"Pending",   image:"https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=1100&q=80", alt:"Bella, a cheerful golden retriever with a happy smile", description:"Bella is a sweet, people-loving golden retriever with a gentle heart. She enjoys walks, playtime, and being close to her humans. Bella is currently pending adoption." },
+        luna:   { id:"luna",   name:"Luna",   age:"1 Year",  species:"Cat", breed:"Ragdoll",             gender:"Female", status:"Available", image:"https://images.unsplash.com/photo-1495360010541-f48722b34f7d?auto=format&fit=crop&w=1100&q=80", alt:"Luna, a fluffy ragdoll cat with soft blue eyes", description:"Luna is a soft-spoken Ragdoll with dreamy blue eyes and a cuddly personality. She loves being pampered and will happily follow you around for affection." },
+        charlie:{ id:"charlie",name:"Charlie",age:"4 Years", species:"Dog", breed:"Beagle",              gender:"Male",   status:"Available", image:"https://images.unsplash.com/photo-1505628346881-b72b27e84530?auto=format&fit=crop&w=1100&q=80", alt:"Charlie, a beagle with floppy ears sitting outdoors", description:"Charlie is a friendly beagle with a big nose for adventure and an even bigger heart. He's great on walks and loves making new friends, both human and furry." },
+        cleo:   { id:"cleo",   name:"Cleo",   age:"3 Years", species:"Cat", breed:"Persian",             gender:"Female", status:"Pending",   image:"https://images.unsplash.com/photo-1592194996308-7b43878e84a6?auto=format&fit=crop&w=1100&q=80", alt:"Cleo, a long-haired Persian cat resting on a sofa", description:"Cleo is a graceful Persian cat who enjoys quiet afternoons and cozy spots. She has a calm, regal charm and loves gentle attention. Cleo is currently pending adoption." },
+        max:    { id:"max",    name:"Max",    age:"2 Years", species:"Dog", breed:"Labrador Retriever",  gender:"Male",   status:"Available", image:"https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=1100&q=80", alt:"Max, a friendly labrador retriever looking at the camera", description:"Max is a playful Labrador with endless enthusiasm and a loyal nature. He loves games, outdoor time, and learning new tricks - a perfect match for an active family." }
+      };
+      var K = { users:"bck_users", session:"bck_session", apps:"bck_applications", pending:"bck_pending_adopt" };
+
+      function canUseStorage(){ try{ var t="__bck__"; localStorage.setItem(t,"1"); localStorage.removeItem(t); return true; }catch(e){ return false; } }
+      var hasStore = canUseStorage();
+      function loadJSON(key, fallback){ if(!hasStore) return fallback; try{ var raw=localStorage.getItem(key); if(!raw) return fallback; var v=JSON.parse(raw); return v==null?fallback:v; }catch(e){ return fallback; } }
+      function saveJSON(key, val){ if(!hasStore) return false; try{ localStorage.setItem(key, JSON.stringify(val)); return true; }catch(e){ return false; } }
+      function storeOrWarn(){ if(!hasStore){ showToast("Browser storage is unavailable in this context. Demo account features may not work.", "error"); return false; } return true; }
+      function rmKey(key){ if(!hasStore) return; try{ localStorage.removeItem(key); }catch(e){} }
+      function getUsers(){ var u=loadJSON(K.users,[]); return Array.isArray(u)?u:[]; }
+      function saveUsers(u){ return saveJSON(K.users,u); }
+      function getSession(){ var s=loadJSON(K.session,null); return (s && typeof s.email==="string") ? s : null; }
+      function setSession(s){ return saveJSON(K.session,s); }
+      function clearSession(){ rmKey(K.session); }
+      function getApps(){ var a=loadJSON(K.apps,[]); return Array.isArray(a)?a:[]; }
+      function saveApps(a){ return saveJSON(K.apps,a); }
+      function getPendingAdopt(){ var v=loadJSON(K.pending,null); return typeof v==="string"?v:null; }
+      function setPendingAdopt(id){ saveJSON(K.pending,id); }
+      function clearPendingAdopt(){ rmKey(K.pending); }
+      function normEmail(e){ return String(e||"").trim().toLowerCase(); }
+      function validEmail(e){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(e||"").trim()); }
+      function esc(s){ return String(s||"").replace(/[&<>"']/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+      var toastEl = document.getElementById("site-toast");
+      var toastTimer = null;
+      function showToast(msg, type){ if(!toastEl) return; toastEl.textContent=msg; toastEl.className="site-toast show"+(type==="error"?" error":""); clearTimeout(toastTimer); toastTimer=setTimeout(function(){ toastEl.classList.remove("show"); }, 3600); }
+
+      function getCurrentUser(){
+        var session = getSession(); if(!session) return null;
+        var users = getUsers();
+        for(var i=0;i<users.length;i++){ if(normEmail(users[i].email)===normEmail(session.email)) return users[i]; }
+        clearSession(); return null;
+      }
+      function updateAuthUI(){
+        var user = getCurrentUser();
+        document.body.classList.toggle("logged-in", !!user);
+        var nameEls = document.querySelectorAll(".user-name-text");
+        for(var i=0;i<nameEls.length;i++) nameEls[i].textContent = user ? (user.name || user.email) : "";
+        renderMyApplications();
+      }
+
+      function openModal(id){
+        closeAllModals(id);
+        var el=document.getElementById(id); if(!el) return;
+        el.classList.add("open"); el.setAttribute("aria-hidden","false"); document.body.style.overflow="hidden";
+        var focusTarget = el.querySelector("button,[href],input,select,textarea,[tabindex]:not([tabindex='-1'])");
+        if(focusTarget) focusTarget.focus();
+      }
+      function closeModal(id){ var el=document.getElementById(id); if(!el) return; el.classList.remove("open"); el.setAttribute("aria-hidden","true"); if(!document.querySelector(".modal-overlay.open")) document.body.style.overflow=""; }
+      function closeAllModals(exceptId){ var overlays=document.querySelectorAll(".modal-overlay.open"); for(var i=0;i<overlays.length;i++){ if(exceptId && overlays[i].id===exceptId) continue; overlays[i].classList.remove("open"); overlays[i].setAttribute("aria-hidden","true"); } if(!exceptId) document.body.style.overflow=""; }
+
+      function setHash(hash){ if(location.hash===hash){ handleRoute(); } else { location.hash = hash; } }
+      function scrollToSection(id){
+        var el=document.getElementById(id); if(!el) return;
+        closeAllModals();
+        var header=document.getElementById("site-header");
+        var offset = header ? header.offsetHeight + 12 : 80;
+        var top = el.getBoundingClientRect().top + window.pageYOffset - offset;
+        var rm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({ top: Math.max(top,0), behavior: rm ? "auto" : "smooth" });
+      }
+
+      function showAuth(mode){
+        var isReg = mode === "register";
+        document.getElementById("login-form").style.display = isReg ? "none" : "grid";
+        document.getElementById("register-form").style.display = isReg ? "grid" : "none";
+        document.getElementById("auth-title").textContent = isReg ? "Create a Demo Account" : "Login";
+        document.getElementById("auth-sub").textContent = isReg ? "Register a demo account to save and track adoption applications on this browser." : "Welcome back! Log in to continue your adoption journey.";
+        clearAuthMessages();
+        openModal("auth-modal");
+      }
+      function clearAuthMessages(){
+        var ids=["login-email-error","login-password-error","login-general-error","register-name-error","register-email-error","register-password-error","register-confirm-error","register-general-error","register-success"];
+        for(var i=0;i<ids.length;i++){ var el=document.getElementById(ids[i]); if(el) el.textContent=""; }
+        var fp=document.getElementById("forgot-panel"); if(fp) fp.classList.remove("show");
+        ["login-email","login-password","register-name","register-email","register-password","register-confirm"].forEach(function(id){ var el=document.getElementById(id); if(el) el.classList.remove("invalid"); });
+      }
+
+      function handleRoute(){
+        var hash = location.hash || "#home";
+        var am = hash.match(/^#animal\/([a-z0-9-]+)$/i);
+        var dm = hash.match(/^#adopt\/([a-z0-9-]+)$/i);
+        // close mobile menu if open
+        var mobileMenu = document.getElementById("mobileMenu");
+        var hamburger = document.querySelector(".hamburger");
+        if(mobileMenu && mobileMenu.classList.contains("open")){ mobileMenu.classList.remove("open"); if(hamburger) hamburger.setAttribute("aria-expanded","false"); }
+        if(am){ var aid=am[1].toLowerCase(); if(ANIMALS[aid]){ showAnimalDetails(aid); return; } }
+        if(dm){ var did=dm[1].toLowerCase(); if(ANIMALS[did]){ startAdoptFlow(did); return; } }
+        if(hash==="#login"){ if(getCurrentUser()){ setHash("#my-applications"); return; } showAuth("login"); return; }
+        if(hash==="#register"){ if(getCurrentUser()){ setHash("#my-applications"); return; } showAuth("register"); return; }
+        closeAllModals();
+        if(hash==="#my-applications"){ scrollToSection("my-applications"); return; }
+        if(hash==="#animals"||hash==="#about"||hash==="#contact"||hash==="#home"||hash===""){ scrollToSection(hash.replace("#","")||"home"); return; }
+        var tid = hash.replace(/^#/,""); if(tid && document.getElementById(tid)) scrollToSection(tid);
+      }
+      window.addEventListener("hashchange", handleRoute);
+
+      var currentDetailsId = null;
+      function statusClass(status){ var s=String(status||"").toLowerCase(); if(s==="available") return "status-available"; return "status-pending"; }
+      function showAnimalDetails(animalId){
+        var a = ANIMALS[animalId]; if(!a) return;
+        currentDetailsId = animalId;
+        document.getElementById("details-photo").src = a.image;
+        document.getElementById("details-photo").alt = a.alt;
+        document.getElementById("details-name").textContent = a.name;
+        var st = document.getElementById("details-status"); st.textContent = a.status; st.className = "status " + statusClass(a.status);
+        document.getElementById("details-age").textContent = a.age;
+        document.getElementById("details-species").textContent = a.species;
+        document.getElementById("details-breed").textContent = a.breed;
+        document.getElementById("details-gender").textContent = a.gender;
+        document.getElementById("details-desc").textContent = a.description;
+        var note = document.getElementById("details-note"); note.textContent=""; note.className="details-note";
+        var btn = document.getElementById("details-adopt-btn");
+        if(a.status !== "Available"){ btn.disabled=true; btn.style.opacity="0.65"; btn.style.cursor="not-allowed"; note.textContent = a.name + " is currently " + a.status.toLowerCase() + " and is not accepting new applications right now."; }
+        else { btn.disabled=false; btn.style.opacity=""; btn.style.cursor=""; }
+        openModal("details-modal");
+      }
+      document.getElementById("details-adopt-btn").addEventListener("click", function(){ if(!currentDetailsId) return; var a=ANIMALS[currentDetailsId]; if(!a || a.status!=="Available") return; setHash("#adopt/"+currentDetailsId); });
+
+      function wireCards(){
+        var cards = document.querySelectorAll(".animal-card");
+        for(var i=0;i<cards.length;i++){
+          (function(card){
+            var id = card.getAttribute("data-animal-id"); if(!id || !ANIMALS[id]) return;
+            var v = card.querySelector(".js-view-details");
+            var ad = card.querySelector(".js-adopt-me");
+            if(v) v.addEventListener("click", function(){ setHash("#animal/"+id); });
+            if(ad) ad.addEventListener("click", function(){ setHash("#adopt/"+id); });
+          })(cards[i]);
+        }
+      }
+
+      function startAdoptFlow(animalId){
+        var animal = ANIMALS[animalId]; if(!animal){ setHash("#animals"); return; }
+        if(animal.status !== "Available"){
+          showToast(animal.name + " is currently " + animal.status.toLowerCase() + " and cannot accept new applications.", "error");
+          showAnimalDetails(animalId); history.replaceState(null,"","#animal/"+animalId); return;
+        }
+        var user = getCurrentUser();
+        if(!user){ setPendingAdopt(animalId); showToast("Please log in or register to adopt " + animal.name + "."); setHash("#login"); return; }
+        var apps = getApps();
+        for(var i=0;i<apps.length;i++){ if(normEmail(apps[i].applicantEmail)===normEmail(user.email) && apps[i].animalId===animalId){ showToast("You already submitted an application for " + animal.name + ". You can view it in My Applications."); setHash("#my-applications"); return; } }
+        openAdoptModal(animalId, user);
+      }
+      function openAdoptModal(animalId, user){
+        var a = ANIMALS[animalId]; if(!a) return;
+        document.getElementById("adopt-animal-photo").src=a.image;
+        document.getElementById("adopt-animal-photo").alt=a.alt;
+        document.getElementById("adopt-animal-name").textContent=a.name;
+        document.getElementById("adopt-animal-meta").textContent=a.age + " \u2022 " + a.species + " \u2022 " + a.breed + " \u2022 " + a.gender;
+        document.getElementById("adopt-name").value = user.name || "";
+        document.getElementById("adopt-email").value = user.email || "";
+        document.getElementById("adopt-phone").value=""; document.getElementById("adopt-address").value=""; document.getElementById("adopt-reason").value="";
+        clearAdoptErrors();
+        openModal("adopt-modal");
+      }
+      function clearAdoptErrors(){ ["adopt-name-error","adopt-email-error","adopt-phone-error","adopt-address-error","adopt-reason-error","adopt-general-error"].forEach(function(id){ var el=document.getElementById(id); if(el) el.textContent=""; }); ["adopt-name","adopt-email","adopt-phone","adopt-address","adopt-reason"].forEach(function(id){ var el=document.getElementById(id); if(el) el.classList.remove("invalid"); }); }
+      document.getElementById("adopt-back").addEventListener("click", function(){ var hash=location.hash||""; var m=hash.match(/^#adopt\/([a-z0-9-]+)$/i); if(m && ANIMALS[m[1].toLowerCase()]) setHash("#animal/"+m[1].toLowerCase()); else { closeModal("adopt-modal"); setHash("#animals"); } });
+
+      document.getElementById("adopt-form").addEventListener("submit", function(e){
+        e.preventDefault(); clearAdoptErrors();
+        var user=getCurrentUser(); var hash=location.hash||""; var m=hash.match(/^#adopt\/([a-z0-9-]+)$/i); var animalId=m?m[1].toLowerCase():null; var animal=animalId?ANIMALS[animalId]:null;
+        if(!user){ showToast("Please log in to submit an application.", "error"); setHash("#login"); return; }
+        if(!animal){ showToast("Please select an animal first.", "error"); setHash("#animals"); return; }
+        if(animal.status!=="Available"){ showToast(animal.name + " is not accepting applications right now.", "error"); return; }
+        var name=document.getElementById("adopt-name").value.trim();
+        var email=document.getElementById("adopt-email").value.trim();
+        var phone=document.getElementById("adopt-phone").value.trim();
+        var address=document.getElementById("adopt-address").value.trim();
+        var reason=document.getElementById("adopt-reason").value.trim();
+        var ok=true; function err(id,msg,inputId){ document.getElementById(id).textContent=msg; if(inputId) document.getElementById(inputId).classList.add("invalid"); ok=false; }
+        if(name.length<2) err("adopt-name-error","Please enter your full name.","adopt-name");
+        if(!email) err("adopt-email-error","Please enter your email address.","adopt-email");
+        else if(!validEmail(email)) err("adopt-email-error","Please enter a valid email address.","adopt-email");
+        if(phone.length<7) err("adopt-phone-error","Please enter a valid phone number.","adopt-phone");
+        if(address.length<6) err("adopt-address-error","Please enter your address.","adopt-address");
+        if(reason.length<15) err("adopt-reason-error","Please tell us a bit more (at least 15 characters).","adopt-reason");
+        if(!ok) return;
+        var apps=getApps();
+        for(var i=0;i<apps.length;i++){ if(normEmail(apps[i].applicantEmail)===normEmail(user.email) && apps[i].animalId===animalId){ document.getElementById("adopt-general-error").textContent="You have already submitted an application for " + animal.name + "."; return; } }
+        apps.push({ id:"app_"+Date.now()+"_"+Math.random().toString(36).slice(2,8), animalId:animal.id, animalName:animal.name, animalImage:animal.image, animalAlt:animal.alt, applicantName:name, applicantEmail:normEmail(user.email), contactEmail:email, phone:phone, address:address, reason:reason, status:"Submitted", submittedAt:new Date().toISOString() });
+        if(!storeOrWarn()){ document.getElementById("adopt-general-error").textContent="Browser storage is unavailable, so this demo application cannot be saved."; return; }
+        if(!saveApps(apps)){ document.getElementById("adopt-general-error").textContent="Could not save your application in this browser. Please check your browser storage settings."; return; }
+        clearPendingAdopt(); closeModal("adopt-modal"); setHash("#my-applications"); renderMyApplications(); showToast("Application submitted for " + animal.name + "! We'll be in touch soon.");
+      });
+
+      /* ---------- Auth (demo/localStorage) ---------- */
+      function setFieldError(id,msg,inputId){ var el=document.getElementById(id); if(el) el.textContent=msg||""; if(inputId){ var inp=document.getElementById(inputId); if(inp) inp.classList.toggle("invalid", !!msg); } }
+      document.getElementById("show-register").addEventListener("click", function(){ setHash("#register"); });
+      document.getElementById("show-login").addEventListener("click", function(){ setHash("#login"); });
+      document.getElementById("forgot-toggle").addEventListener("click", function(){ document.getElementById("forgot-panel").classList.toggle("show"); });
+
+      document.getElementById("register-form").addEventListener("submit", function(e){
+        e.preventDefault(); clearAuthMessages();
+        var name=document.getElementById("register-name").value.trim();
+        var email=document.getElementById("register-email").value.trim();
+        var password=document.getElementById("register-password").value;
+        var confirm=document.getElementById("register-confirm").value;
+        var ok=true;
+        if(name.length<2){ setFieldError("register-name-error","Please enter your full name.","register-name"); ok=false; }
+        if(!email){ setFieldError("register-email-error","Please enter your email address.","register-email"); ok=false; }
+        else if(!validEmail(email)){ setFieldError("register-email-error","Please enter a valid email address.","register-email"); ok=false; }
+        if(password.length<6){ setFieldError("register-password-error","Password must be at least 6 characters.","register-password"); ok=false; }
+        if(!confirm){ setFieldError("register-confirm-error","Please confirm your password.","register-confirm"); ok=false; }
+        else if(password!==confirm){ setFieldError("register-confirm-error","Passwords do not match.","register-confirm"); ok=false; }
+        if(!ok) return;
+        var users=getUsers();
+        for(var i=0;i<users.length;i++){ if(normEmail(users[i].email)===normEmail(email)){ setFieldError("register-email-error","An account with this email already exists. Please log in.","register-email"); return; } }
+        users.push({ name:name, email:normEmail(email), password:password, createdAt:new Date().toISOString() });
+        if(!storeOrWarn()){ setFieldError("register-general-error","Browser storage is unavailable, so this demo account cannot be saved."); return; }
+        if(!saveUsers(users)){ setFieldError("register-general-error","Could not save your account in this browser. Please check storage settings."); return; }
+        document.getElementById("register-success").textContent = "Demo account created! Redirecting you to login...";
+        document.getElementById("register-form").reset();
+        setTimeout(function(){ setHash("#login"); var le=document.getElementById("login-email"); if(le) le.value=normEmail(email); var lp=document.getElementById("login-password"); if(lp) lp.focus(); showToast("Registration successful. Please log in."); }, 900);
+      });
+
+      document.getElementById("login-form").addEventListener("submit", function(e){
+        e.preventDefault(); clearAuthMessages();
+        var email=document.getElementById("login-email").value.trim();
+        var password=document.getElementById("login-password").value;
+        var ok=true;
+        if(!email){ setFieldError("login-email-error","Please enter your email address.","login-email"); ok=false; }
+        else if(!validEmail(email)){ setFieldError("login-email-error","Please enter a valid email address.","login-email"); ok=false; }
+        if(!password){ setFieldError("login-password-error","Please enter your password.","login-password"); ok=false; }
+        if(!ok) return;
+        var users=getUsers(); var found=null;
+        for(var i=0;i<users.length;i++){ if(normEmail(users[i].email)===normEmail(email)){ found=users[i]; break; } }
+        if(!found || found.password !== password){ setFieldError("login-general-error","Incorrect email or password. Please try again."); return; }
+        setSession({ email: found.email, name: found.name });
+        updateAuthUI();
+        document.getElementById("login-form").reset();
+        showToast("Welcome back, " + (found.name || "friend") + "!");
+        var pending=getPendingAdopt();
+        if(pending && ANIMALS[pending]){ clearPendingAdopt(); setHash("#adopt/"+pending); }
+        else { setHash("#my-applications"); }
+      });
+
+      function handleLogout(){ clearSession(); clearPendingAdopt(); updateAuthUI(); closeAllModals(); showToast("You have been logged out."); setHash("#home"); }
+      document.getElementById("logout-btn-desktop").addEventListener("click", handleLogout);
+      document.getElementById("logout-btn-mobile").addEventListener("click", handleLogout);
+
+      /* ---------- My Applications ---------- */
+      function renderMyApplications(){
+        var user=getCurrentUser();
+        var guest=document.getElementById("myapps-guest");
+        var authed=document.getElementById("myapps-authed");
+        var list=document.getElementById("apps-list");
+        var empty=document.getElementById("apps-empty");
+        var welcome=document.getElementById("myapps-welcome");
+        if(!guest||!authed||!list) return;
+        if(!user){ guest.style.display="block"; authed.style.display="none"; list.innerHTML=""; return; }
+        guest.style.display="none"; authed.style.display="block";
+        welcome.textContent = "Signed in as " + (user.name || user.email) + " (" + user.email + ")";
+        var apps=getApps().filter(function(a){ return normEmail(a.applicantEmail)===normEmail(user.email); });
+        apps.sort(function(a,b){ return String(b.submittedAt||"").localeCompare(String(a.submittedAt||"")); });
+        if(!apps.length){ list.innerHTML=""; empty.style.display="block"; return; }
+        empty.style.display="none";
+        list.innerHTML = apps.map(function(app){
+          var animal = ANIMALS[app.animalId] || {};
+          var img = app.animalImage || animal.image || "";
+          var alt = app.animalAlt || animal.alt || app.animalName || "Animal";
+          var date=""; try{ date=new Date(app.submittedAt).toLocaleDateString("en-MY",{year:"numeric",month:"long",day:"numeric"}); }catch(e){ date=app.submittedAt||""; }
+          var meta = (animal.species||"") + (animal.breed ? " \u2022 " + animal.breed : "");
+          return '<article class="app-card">' +
+            '<img src="'+esc(img)+'" alt="'+esc(alt)+'" loading="lazy" />' +
+            '<div>' +
+              '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;">' +
+                '<h3>'+esc(app.animalName||"Animal")+'</h3>' +
+                '<span class="status status-submitted">'+esc(app.status||"Submitted")+'</span>' +
+              '</div>' +
+              '<div class="app-meta">' +
+                '<span><i class="fa-regular fa-calendar" aria-hidden="true"></i> Submitted '+esc(date)+'</span>' +
+                (meta?'<span><i class="fa-solid fa-paw" aria-hidden="true"></i> '+esc(meta)+'</span>':'') +
+              '</div>' +
+              '<div class="app-details">' +
+                '<p><strong>Applicant:</strong> '+esc(app.applicantName||"")+'</p>' +
+                '<p><strong>Email:</strong> '+esc(app.contactEmail || app.applicantEmail || "")+'</p>' +
+                '<p><strong>Phone:</strong> '+esc(app.phone||"")+'</p>' +
+                '<p><strong>Address:</strong> '+esc(app.address||"")+'</p>' +
+                '<p><strong>Reason:</strong> '+esc(app.reason||"")+'</p>' +
+              '</div>' +
+            '</div>' +
+          '</article>';
+        }).join("");
+      }
+
+      /* ---------- Modal close / nav helpers ---------- */
+      document.addEventListener("click", function(e){
+        var closeBtn = e.target.closest(".js-close-modal");
+        if(closeBtn){ var modalId = closeBtn.getAttribute("data-modal"); if(modalId) closeModal(modalId); if(modalId==="details-modal" && location.hash.indexOf("#animal/")===0) setHash("#animals"); if(modalId==="auth-modal" && (location.hash==="#login"||location.hash==="#register")) setHash("#home"); if(modalId==="adopt-modal" && location.hash.indexOf("#adopt/")===0) setHash("#animals"); return; }
+        if(e.target.classList && e.target.classList.contains("modal-overlay")){ var id=e.target.id; closeModal(id); if(id==="details-modal" && location.hash.indexOf("#animal/")===0) setHash("#animals"); if(id==="auth-modal" && (location.hash==="#login"||location.hash==="#register")) setHash("#home"); if(id==="adopt-modal" && location.hash.indexOf("#adopt/")===0) setHash("#animals"); }
+      });
+      document.addEventListener("keydown", function(e){ if(e.key==="Escape"){ var open=document.querySelector(".modal-overlay.open"); if(open){ closeModal(open.id); if(open.id==="details-modal" && location.hash.indexOf("#animal/")===0) setHash("#animals"); if(open.id==="auth-modal" && (location.hash==="#login"||location.hash==="#register")) setHash("#home"); if(open.id==="adopt-modal" && location.hash.indexOf("#adopt/")===0) setHash("#animals"); } } });
+
+      var myappsLogin = document.getElementById("myapps-login-link");
+      if(myappsLogin) myappsLogin.addEventListener("click", function(e){ e.preventDefault(); setHash("#login"); });
+
+      wireCards();
+      updateAuthUI();
+      handleRoute();
+
+
 
       /* ---------- Mobile menu ---------- */
       var header = document.getElementById("site-header");

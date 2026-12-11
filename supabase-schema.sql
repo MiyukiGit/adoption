@@ -1,3 +1,5 @@
+-- Manual bootstrap copy. For ongoing schema changes, add a new migration under
+-- supabase/migrations/ and deploy it through GitHub Actions.
 create table if not exists public.adoption_applications (
   id uuid primary key default gen_random_uuid(),
   applicant_id uuid not null references auth.users (id) on delete cascade,

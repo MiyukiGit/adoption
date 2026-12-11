@@ -43,8 +43,8 @@ also be started manually from the repository's **Actions** tab.
    - `SUPABASE_ACCESS_TOKEN`: the Supabase personal access token.
    - `SUPABASE_DB_PASSWORD`: the database password for this Supabase project.
    - `SUPABASE_PROJECT_ID`: the project's reference/ID (not its URL or API key).
-3. If the repository's production branch is not named `main`, update the branch
-   under `on.push.branches` in the workflow to match.
+3. The workflow is configured for this repository's `master` branch. If the
+   repository's production branch changes, update `on.push.branches` to match.
 4. Commit and push the workflow and migration files to GitHub. Then open
    **Actions > Deploy Supabase migrations** and confirm the first run succeeds.
 

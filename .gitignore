@@ -1,3 +1,4 @@
 node_modules/
 .wrangler/
 shelter-site.zip
+wrangler.dev-local.toml

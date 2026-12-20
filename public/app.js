@@ -26,8 +26,8 @@ const app = { pets: [], shelter: null, filter: "all" };
 
 async function loadData() {
   const [pets, shelter] = await Promise.all([
-    fetch("/data/pets.json").then((r) => r.json()),
-    fetch("/data/shelter.json").then((r) => r.json()),
+    fetch("./data/pets.json").then((r) => r.json()),
+    fetch("./data/shelter.json").then((r) => r.json()),
   ]);
   app.pets = pets.filter((p) => p.status !== "adopted");
   app.shelter = shelter;
@@ -74,7 +74,9 @@ function petCard(pet) {
   return el(
     "article",
     { class: "pet", id: `pet-${pet.id}`, "data-species": pet.species },
-    el("div", { class: "pet-photo", "aria-hidden": "true", text: SPECIES_EMOJI[pet.species] ?? "🐾" }),
+    pet.image
+      ? el("img", { class: "pet-photo", src: `.${pet.image}`, alt: `${pet.name}, ${pet.species}` })
+      : el("div", { class: "pet-photo", "aria-hidden": "true", text: SPECIES_EMOJI[pet.species] ?? "🐾" }),
     el(
       "div",
       { class: "pet-body" },
@@ -83,7 +85,7 @@ function petCard(pet) {
         class: "pet-meta",
         text: `${pet.breed}, ${pet.sex}, ${pet.age_text}, ${pet.size}`,
       }),
-      el("p", { text: pet.description }),
+       el("p", { text: pet.temperament }),
       el("ul", { class: "tags" }, ...tags.map((t) => el("li", { text: t }))),
     ),
   );

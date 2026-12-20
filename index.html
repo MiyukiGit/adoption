@@ -515,7 +515,7 @@
     .animal-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 26px;
+      gap: 30px;
     }
 
     .animal-card {
@@ -524,14 +524,15 @@
       background: #fff;
       border-radius: var(--radius);
       overflow: hidden;
-      box-shadow: var(--card-shadow);
+      box-shadow: 0 14px 34px rgba(31, 95, 91, .09);
       border: 1px solid rgba(232, 220, 207, 0.65);
-      transition: transform .25s ease, box-shadow .25s ease;
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
     }
     .animal-card:hover,
     .animal-card:focus-within {
       transform: translateY(-6px);
       box-shadow: var(--card-shadow-hover);
+      border-color: rgba(242, 140, 56, .36);
     }
     .animal-card[hidden] { display: none !important; }
 
@@ -540,6 +541,13 @@
       aspect-ratio: 4 / 3;
       overflow: hidden;
       background: var(--cream);
+    }
+    .card-photo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(180deg, transparent 62%, rgba(23, 72, 68, .18));
     }
     .card-photo img {
       width: 100%;
@@ -551,7 +559,7 @@
     .animal-card:hover .card-photo img { transform: scale(1.05); }
 
     .card-body {
-      padding: 18px 20px 20px;
+      padding: 20px 20px 21px;
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -562,6 +570,12 @@
       font-size: 1.28rem;
       font-weight: 700;
       color: var(--teal);
+    }
+    .card-temperament {
+      color: var(--muted);
+      font-size: .86rem;
+      line-height: 1.5;
+      min-height: 2.6em;
     }
 
     .card-details {
@@ -1558,6 +1572,13 @@
               <option value="male">Male</option>
               <option value="female">Female</option>
             </select>
+            <label class="visually-hidden" for="sort-animals">Sort animals</label>
+            <select class="field" id="sort-animals">
+              <option value="featured">Featured first</option>
+              <option value="name">Name A–Z</option>
+              <option value="youngest">Youngest first</option>
+              <option value="oldest">Oldest first</option>
+            </select>
           </div>
         </div>
 
@@ -2124,7 +2145,7 @@
          grid.innerHTML="";
          Object.keys(ANIMALS).forEach(function(id){
            var a=ANIMALS[id], genderIcon=a.gender==="Female"?"fa-venus":"fa-mars";
-           grid.insertAdjacentHTML("beforeend", '<article class="animal-card" id="animal-'+a.id+'" data-animal-id="'+a.id+'" data-name="'+a.name+'" data-type="dog" data-age="'+a.age.toLowerCase()+'" data-breed="mixed breed" data-gender="'+a.gender.toLowerCase()+'"><div class="card-photo"><img src="'+a.image+'" alt="'+a.alt+'" loading="lazy" /></div><div class="card-body"><h3 class="card-name">'+a.name+'</h3><p class="card-compact">'+a.age+' &bull; Dog</p><ul class="card-details"><li><i class="fa-regular fa-calendar" aria-hidden="true"></i> '+a.age+'</li><li><i class="fa-solid fa-paw" aria-hidden="true"></i> Dog</li><li><i class="fa-solid fa-dna" aria-hidden="true"></i> Mixed Breed</li><li><i class="fa-solid '+genderIcon+'" aria-hidden="true"></i> '+a.gender+'</li></ul><span class="status status-available">Available</span><div class="card-actions"><button class="btn btn-outline js-view-details" type="button">View Details</button><button class="btn btn-primary js-adopt-me" type="button">Adopt Me</button></div></div></article>');
+           grid.insertAdjacentHTML("beforeend", '<article class="animal-card" id="animal-'+a.id+'" data-animal-id="'+a.id+'" data-name="'+a.name+'" data-type="dog" data-age="'+a.age.toLowerCase()+'" data-breed="mixed breed" data-gender="'+a.gender.toLowerCase()+'"><div class="card-photo"><img src="'+a.image+'" alt="'+a.alt+'" loading="lazy" /></div><div class="card-body"><h3 class="card-name">'+a.name+'</h3><p class="card-compact">'+a.age+' &bull; Dog</p><ul class="card-details"><li><i class="fa-regular fa-calendar" aria-hidden="true"></i> '+a.age+'</li><li><i class="fa-solid fa-paw" aria-hidden="true"></i> Dog</li><li><i class="fa-solid fa-dna" aria-hidden="true"></i> Mixed Breed</li><li><i class="fa-solid '+genderIcon+'" aria-hidden="true"></i> '+a.gender+'</li></ul><p class="card-temperament"><strong>Temperament:</strong> '+a.description+'</p><span class="status status-available">Available</span><div class="card-actions"><button class="btn btn-outline js-view-details" type="button">View Details</button><button class="btn btn-primary js-adopt-me" type="button">Adopt Me</button></div></div></article>');
          });
        }
        renderAnimalCards();
@@ -2751,19 +2772,32 @@
       var search = document.getElementById("animal-search");
       var typeFilter = document.getElementById("filter-type");
       var ageFilter = document.getElementById("filter-age");
-      var breedFilter = document.getElementById("filter-breed");
-      var genderFilter = document.getElementById("filter-gender");
+       var breedFilter = document.getElementById("filter-breed");
+       var genderFilter = document.getElementById("filter-gender");
+       var sortAnimals = document.getElementById("sort-animals");
       var cards = Array.prototype.slice.call(document.querySelectorAll(".animal-card"));
       var emptyState = document.getElementById("empty-state");
       var resultsCount = document.getElementById("results-count");
 
-      function applyFilters() {
+       function applyFilters() {
         var term = search.value.trim().toLowerCase();
         var type = typeFilter.value;
         var age = ageFilter.value;
         var breed = breedFilter.value;
         var gender = genderFilter.value;
-        var visible = 0;
+         var visible = 0;
+
+         var grid = document.getElementById("animal-grid");
+         var sorted = cards.slice().sort(function(a, b){
+           var mode = sortAnimals.value;
+           if(mode === "name") return a.dataset.name.localeCompare(b.dataset.name);
+           if(mode === "youngest" || mode === "oldest") {
+             var age = function(card){ return (ANIMALS[card.dataset.animalId].age.match(/\d+(?:\.\d+)?/g) || []).reduce(function(total,n,i){ return total + Number(n) * (i ? 1/12 : 1); }, 0); };
+             return (mode === "youngest" ? 1 : -1) * (age(a) - age(b));
+           }
+           return 0;
+         });
+         sorted.forEach(function(card){ grid.appendChild(card); });
 
         cards.forEach(function (card) {
           var matches =
@@ -2783,7 +2817,7 @@
           : "Showing " + visible + " animals";
       }
 
-      [search, typeFilter, ageFilter, breedFilter, genderFilter].forEach(function (control) {
+       [search, typeFilter, ageFilter, breedFilter, genderFilter, sortAnimals].forEach(function (control) {
         control.addEventListener("input", applyFilters);
         control.addEventListener("change", applyFilters);
       });

@@ -1527,10 +1527,16 @@
             <label class="visually-hidden" for="filter-age">Filter by age</label>
             <select class="field" id="filter-age">
               <option value="all">All Ages</option>
-              <option value="1 year">1 Year</option>
-              <option value="2 years">2 Years</option>
-              <option value="3 years">3 Years</option>
-              <option value="4 years">4 Years</option>
+               <option value="1 year">1 Year</option>
+               <option value="1.5 years">1.5 Years</option>
+               <option value="1 year 3 months">1 Year 3 Months</option>
+               <option value="1 year 5 months">1 Year 5 Months</option>
+               <option value="1 year 6 months">1 Year 6 Months</option>
+               <option value="2 years">2 Years</option>
+               <option value="2 years 3 months">2 Years 3 Months</option>
+               <option value="5 months">5 Months</option>
+               <option value="6 months">6 Months</option>
+               <option value="9 months">9 Months</option>
             </select>
 
             <label class="visually-hidden" for="filter-breed">Filter by breed</label>
@@ -1541,7 +1547,8 @@
               <option value="ragdoll">Ragdoll</option>
               <option value="beagle">Beagle</option>
               <option value="persian">Persian</option>
-              <option value="labrador retriever">Labrador Retriever</option>
+               <option value="labrador retriever">Labrador Retriever</option>
+               <option value="mixed breed">Mixed Breed</option>
             </select>
 
             <label class="visually-hidden" for="filter-gender">Filter by gender</label>
@@ -1553,7 +1560,7 @@
           </div>
         </div>
 
-        <p class="results-count" id="results-count" aria-live="polite">Showing 6 animals</p>
+        <p class="results-count" id="results-count" aria-live="polite">Showing 14 animals</p>
 
         <div class="animal-grid" id="animal-grid">
           <article class="animal-card" id="animal-milo" data-animal-id="milo" data-name="Milo" data-type="cat" data-age="2 years" data-breed="domestic shorthair" data-gender="male">
@@ -2093,14 +2100,33 @@
       var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       /* ===== App: Supabase auth + animal details + adoption applications ===== */
-      var ANIMALS = {
-        milo:   { id:"milo",   name:"Milo",   age:"2 Years", species:"Cat", breed:"Domestic Shorthair", gender:"Male",   status:"Available", image:"https://images.unsplash.com/photo-1574158622682-e40e69881006?auto=format&fit=crop&w=1100&q=80", alt:"Milo, a brown tabby cat with bright green eyes", description:"Milo is a curious and affectionate tabby who loves sunny windowsills and gentle chin scratches. He settles in quickly and would make a wonderful companion for a calm, loving home." },
-        bella:  { id:"bella",  name:"Bella",  age:"3 Years", species:"Dog", breed:"Golden Retriever",    gender:"Female", status:"Pending",   image:"https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=1100&q=80", alt:"Bella, a cheerful golden retriever with a happy smile", description:"Bella is a sweet, people-loving golden retriever with a gentle heart. She enjoys walks, playtime, and being close to her humans. Bella is currently pending adoption." },
-        luna:   { id:"luna",   name:"Luna",   age:"1 Year",  species:"Cat", breed:"Ragdoll",             gender:"Female", status:"Available", image:"https://images.unsplash.com/photo-1495360010541-f48722b34f7d?auto=format&fit=crop&w=1100&q=80", alt:"Luna, a fluffy ragdoll cat with soft blue eyes", description:"Luna is a soft-spoken Ragdoll with dreamy blue eyes and a cuddly personality. She loves being pampered and will happily follow you around for affection." },
-        charlie:{ id:"charlie",name:"Charlie",age:"4 Years", species:"Dog", breed:"Beagle",              gender:"Male",   status:"Available", image:"https://images.unsplash.com/photo-1505628346881-b72b27e84530?auto=format&fit=crop&w=1100&q=80", alt:"Charlie, a beagle with floppy ears sitting outdoors", description:"Charlie is a friendly beagle with a big nose for adventure and an even bigger heart. He's great on walks and loves making new friends, both human and furry." },
-        cleo:   { id:"cleo",   name:"Cleo",   age:"3 Years", species:"Cat", breed:"Persian",             gender:"Female", status:"Pending",   image:"https://images.unsplash.com/photo-1592194996308-7b43878e84a6?auto=format&fit=crop&w=1100&q=80", alt:"Cleo, a long-haired Persian cat resting on a sofa", description:"Cleo is a graceful Persian cat who enjoys quiet afternoons and cozy spots. She has a calm, regal charm and loves gentle attention. Cleo is currently pending adoption." },
-        max:    { id:"max",    name:"Max",    age:"2 Years", species:"Dog", breed:"Labrador Retriever",  gender:"Male",   status:"Available", image:"https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=1100&q=80", alt:"Max, a friendly labrador retriever looking at the camera", description:"Max is a playful Labrador with endless enthusiasm and a loyal nature. He loves games, outdoor time, and learning new tricks - a perfect match for an active family." }
-      };
+       var ANIMALS = {
+         biscuit:{id:"biscuit",name:"Biscuit",age:"1.5 Years",species:"Dog",breed:"Mixed Breed",gender:"Male",status:"Available",image:"assets/dogs/img9.jpg",alt:"Biscuit, a light-coloured dog",description:"Gentle and slightly shy at first. Biscuit takes time to get friendly."},
+         milo_bruni:{id:"milo_bruni",name:"Milo and Bruni",age:"4 Months",species:"Dog",breed:"Mixed Breed",gender:"Male",status:"Available",image:"assets/dogs/img15.jpg",alt:"Milo and Bruni, two young dogs",description:"Energetic and playful."},
+         kiko:{id:"kiko",name:"Kiko",age:"1 Year 3 Months",species:"Dog",breed:"Mixed Breed",gender:"Male",status:"Available",image:"assets/dogs/img16.jpg",alt:"Kiko, a brown dog",description:"Calm and intelligent."},
+         tara:{id:"tara",name:"Tara",age:"1 Year 6 Months",species:"Dog",breed:"Mixed Breed",gender:"Female",status:"Available",image:"assets/dogs/img17.jpg",alt:"Tara, a brown dog",description:"Affectionate, greets people happily and adapts well to new surroundings."},
+         shankar:{id:"shankar",name:"Shankar",age:"1 Year",species:"Dog",breed:"Mixed Breed",gender:"Male",status:"Available",image:"assets/dogs/img20.jpg",alt:"Shankar, a young dog",description:"Alert and observant."},
+         susu:{id:"susu",name:"Susu",age:"1 Year",species:"Dog",breed:"Mixed Breed",gender:"Female",status:"Available",image:"assets/dogs/img21.jpg",alt:"Susu, a brown and white dog",description:"Loves company and gets along easily with other dogs."},
+         "upin-ipin":{id:"upin-ipin",name:"Upin and Ipin",age:"5 Months",species:"Dog",breed:"Mixed Breed",gender:"Male",status:"Available",image:"assets/dogs/img22.jpg",alt:"Upin and Ipin, two young dogs",description:"Active and goofy."},
+         molly:{id:"molly",name:"Molly",age:"2 Years",species:"Dog",breed:"Mixed Breed",gender:"Female",status:"Available",image:"assets/dogs/img23.jpg",alt:"Molly, a light-coloured dog",description:"A little timid with new people; needs patience and soft reassurance."},
+         bobby:{id:"bobby",name:"Bobby",age:"9 Months",species:"Dog",breed:"Mixed Breed",gender:"Male",status:"Available",image:"assets/dogs/img27.jpg",alt:"Bobby, a happy brown dog",description:"Friendly and loves outdoor playtime."},
+         blacky:{id:"blacky",name:"Blacky",age:"1 Year 5 Months",species:"Dog",breed:"Mixed Breed",gender:"Female",status:"Available",image:"assets/dogs/img26.jpg",alt:"Blacky, a black and white dog",description:"Slightly cautious at first and becomes a loyal companion afterward."},
+         panda:{id:"panda",name:"Panda",age:"6 Months",species:"Dog",breed:"Mixed Breed",gender:"Female",status:"Available",image:"assets/dogs/img28.jpg",alt:"Panda, a black and tan dog",description:"A bit fierce and guarded around strangers."},
+         oreo:{id:"oreo",name:"Oreo",age:"6 Months",species:"Dog",breed:"Mixed Breed",gender:"Male",status:"Available",image:"assets/dogs/img29.jpg",alt:"Oreo, a black and white puppy",description:"Recovering from a traumatic phase and very scared of people."},
+         kannama:{id:"kannama",name:"Kannama",age:"2 Years 3 Months",species:"Dog",breed:"Mixed Breed",gender:"Female",status:"Available",image:"assets/dogs/img32.jpg",alt:"Kannama, a friendly brown dog",description:"Intelligent and responds well to basic commands."},
+         luna:{id:"luna",name:"Luna",age:"2 Years",species:"Dog",breed:"Mixed Breed",gender:"Male",status:"Available",image:"assets/dogs/img43.jpg",alt:"Luna, a brown dog",description:"Outgoing and friendly."}
+       };
+
+       function renderAnimalCards(){
+         var grid=document.getElementById("animal-grid");
+         if(!grid) return;
+         grid.innerHTML="";
+         Object.keys(ANIMALS).forEach(function(id){
+           var a=ANIMALS[id], genderIcon=a.gender==="Female"?"fa-venus":"fa-mars";
+           grid.insertAdjacentHTML("beforeend", '<article class="animal-card" id="animal-'+a.id+'" data-animal-id="'+a.id+'" data-name="'+a.name+'" data-type="dog" data-age="'+a.age.toLowerCase()+'" data-breed="mixed breed" data-gender="'+a.gender.toLowerCase()+'"><div class="card-photo"><img src="'+a.image+'" alt="'+a.alt+'" loading="lazy" /></div><div class="card-body"><h3 class="card-name">'+a.name+'</h3><p class="card-compact">'+a.age+' &bull; Dog</p><ul class="card-details"><li><i class="fa-regular fa-calendar" aria-hidden="true"></i> '+a.age+'</li><li><i class="fa-solid fa-paw" aria-hidden="true"></i> Dog</li><li><i class="fa-solid fa-dna" aria-hidden="true"></i> Mixed Breed</li><li><i class="fa-solid '+genderIcon+'" aria-hidden="true"></i> '+a.gender+'</li></ul><span class="status status-available">Available</span><div class="card-actions"><button class="btn btn-outline js-view-details" type="button">View Details</button><button class="btn btn-primary js-adopt-me" type="button">Adopt Me</button></div></div></article>');
+         });
+       }
+       renderAnimalCards();
       var config = window.SUPABASE_CONFIG || {};
       var supabaseClient = null;
       var currentUser = null;

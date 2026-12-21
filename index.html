@@ -1583,10 +1583,15 @@
             </select>
 
             <label class="visually-hidden" for="filter-gender">Filter by gender</label>
-            <select class="field" id="filter-gender">
+             <select class="field" id="filter-gender">
               <option value="all">All Genders</option>
               <option value="male">Male</option>
               <option value="female">Female</option>
+             </select>
+            <label class="visually-hidden" for="filter-breed">Filter by breed</label>
+            <select class="field" id="filter-breed">
+              <option value="all">All Breeds</option>
+              <option value="local breed">Local Breed</option>
             </select>
             <label class="visually-hidden" for="sort-animals">Sort animals</label>
             <select class="field" id="sort-animals">
@@ -1938,7 +1943,8 @@
             <span class="status" id="details-status"></span>
             <ul class="details-meta">
               <li><i class="fa-regular fa-calendar" aria-hidden="true"></i> <span id="details-age"></span></li>
-              <li><i class="fa-solid fa-paw" aria-hidden="true"></i> <span id="details-species"></span></li>
+               <li><i class="fa-solid fa-paw" aria-hidden="true"></i> <span id="details-species"></span></li>
+               <li><i class="fa-solid fa-dna" aria-hidden="true"></i> <span id="details-breed"></span></li>
               <li><i class="fa-solid fa-venus-mars" aria-hidden="true"></i> <span id="details-gender"></span></li>
             </ul>
             <p class="details-desc" id="details-desc"></p>
@@ -2160,7 +2166,7 @@
          grid.innerHTML="";
          Object.keys(ANIMALS).forEach(function(id){
            var a=ANIMALS[id], genderIcon=a.gender==="Female"?"fa-venus":"fa-mars";
-           grid.insertAdjacentHTML("beforeend", '<article class="animal-card" id="animal-'+a.id+'" data-animal-id="'+a.id+'" data-name="'+a.name+'" data-type="dog" data-age="'+a.age.toLowerCase()+'" data-gender="'+a.gender.toLowerCase()+'"><div class="card-photo"><img src="'+a.image+'" alt="'+a.alt+'" loading="lazy" /></div><div class="card-body"><h3 class="card-name">'+a.name+'</h3><p class="card-compact">'+a.age+' &bull; Dog</p><ul class="card-details"><li><i class="fa-regular fa-calendar" aria-hidden="true"></i> '+a.age+'</li><li><i class="fa-solid fa-paw" aria-hidden="true"></i> Dog</li><li><i class="fa-solid '+genderIcon+'" aria-hidden="true"></i> '+a.gender+'</li></ul><p class="card-temperament"><strong>Temperament:</strong> '+a.description+'</p><span class="status status-available">Available</span><div class="card-actions"><button class="btn btn-outline js-view-details" type="button">View Details</button><button class="btn btn-primary js-adopt-me" type="button">Adopt Me</button></div></div></article>');
+           grid.insertAdjacentHTML("beforeend", '<article class="animal-card" id="animal-'+a.id+'" data-animal-id="'+a.id+'" data-name="'+a.name+'" data-type="dog" data-age="'+a.age.toLowerCase()+'" data-breed="local breed" data-gender="'+a.gender.toLowerCase()+'"><div class="card-photo"><img src="'+a.image+'" alt="'+a.alt+'" loading="lazy" /></div><div class="card-body"><h3 class="card-name">'+a.name+'</h3><p class="card-compact">'+a.age+' &bull; Dog</p><ul class="card-details"><li><i class="fa-regular fa-calendar" aria-hidden="true"></i> '+a.age+'</li><li><i class="fa-solid fa-paw" aria-hidden="true"></i> Dog</li><li><i class="fa-solid fa-dna" aria-hidden="true"></i> Local Breed</li><li><i class="fa-solid '+genderIcon+'" aria-hidden="true"></i> '+a.gender+'</li></ul><p class="card-temperament"><strong>Temperament:</strong> '+a.description+'</p><span class="status status-available">Available</span><div class="card-actions"><button class="btn btn-outline js-view-details" type="button">View Details</button><button class="btn btn-primary js-adopt-me" type="button">Adopt Me</button></div></div></article>');
          });
        }
        renderAnimalCards();
@@ -2334,7 +2340,8 @@
         document.getElementById("details-name").textContent = a.name;
         var st = document.getElementById("details-status"); st.textContent = a.status; st.className = "status " + statusClass(a.status);
         document.getElementById("details-age").textContent = a.age;
-        document.getElementById("details-species").textContent = a.species;
+         document.getElementById("details-species").textContent = a.species;
+         document.getElementById("details-breed").textContent = "Local Breed";
         document.getElementById("details-gender").textContent = a.gender;
         document.getElementById("details-desc").textContent = a.description;
         var note = document.getElementById("details-note"); note.textContent=""; note.className="details-note";
@@ -2374,7 +2381,7 @@
         document.getElementById("adopt-animal-photo").src=a.image;
         document.getElementById("adopt-animal-photo").alt=a.alt;
         document.getElementById("adopt-animal-name").textContent=a.name;
-         document.getElementById("adopt-animal-meta").textContent=a.age + " \u2022 " + a.species + " \u2022 " + a.gender;
+         document.getElementById("adopt-animal-meta").textContent=a.age + " \u2022 " + a.species + " \u2022 Local Breed \u2022 " + a.gender;
         document.getElementById("adopt-name").value = userName(user);
         document.getElementById("adopt-email").value = user.email || "";
         document.getElementById("adopt-phone").value=""; document.getElementById("adopt-address").value=""; document.getElementById("adopt-reason").value="";
@@ -2787,6 +2794,7 @@
       var typeFilter = document.getElementById("filter-type");
       var ageFilter = document.getElementById("filter-age");
        var genderFilter = document.getElementById("filter-gender");
+       var breedFilter = document.getElementById("filter-breed");
        var sortAnimals = document.getElementById("sort-animals");
       var cards = Array.prototype.slice.call(document.querySelectorAll(".animal-card"));
       var emptyState = document.getElementById("empty-state");
@@ -2796,7 +2804,8 @@
         var term = search.value.trim().toLowerCase();
         var type = typeFilter.value;
         var age = ageFilter.value;
-        var gender = genderFilter.value;
+         var gender = genderFilter.value;
+         var breed = breedFilter.value;
          var visible = 0;
 
          var grid = document.getElementById("animal-grid");
@@ -2816,7 +2825,8 @@
             (!term || card.dataset.name.toLowerCase().indexOf(term) !== -1) &&
             (type === "all" || card.dataset.type === type) &&
             (age === "all" || card.dataset.age === age) &&
-            (gender === "all" || card.dataset.gender === gender);
+             (gender === "all" || card.dataset.gender === gender) &&
+             (breed === "all" || card.dataset.breed === breed);
 
           card.hidden = !matches;
           if (matches) visible += 1;
@@ -2828,7 +2838,7 @@
           : "Showing " + visible + " animals";
       }
 
-       [search, typeFilter, ageFilter, genderFilter, sortAnimals].forEach(function (control) {
+       [search, typeFilter, ageFilter, genderFilter, breedFilter, sortAnimals].forEach(function (control) {
         control.addEventListener("input", applyFilters);
         control.addEventListener("change", applyFilters);
       });

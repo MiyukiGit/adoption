@@ -584,6 +584,7 @@
       transition: transform .5s ease;
     }
     .animal-card:hover .card-photo img { transform: scale(1.05); }
+    .animal-card#animal-biscuit .card-photo img { object-position: center 12%; }
 
     .card-body {
       padding: 20px 20px 21px;
@@ -1581,18 +1582,6 @@
                <option value="9 months">9 Months</option>
             </select>
 
-            <label class="visually-hidden" for="filter-breed">Filter by breed</label>
-            <select class="field" id="filter-breed">
-              <option value="all">All Breeds</option>
-              <option value="domestic shorthair">Domestic Shorthair</option>
-              <option value="golden retriever">Golden Retriever</option>
-              <option value="ragdoll">Ragdoll</option>
-              <option value="beagle">Beagle</option>
-              <option value="persian">Persian</option>
-               <option value="labrador retriever">Labrador Retriever</option>
-               <option value="mixed breed">Mixed Breed</option>
-            </select>
-
             <label class="visually-hidden" for="filter-gender">Filter by gender</label>
             <select class="field" id="filter-gender">
               <option value="all">All Genders</option>
@@ -1612,7 +1601,7 @@
         <p class="results-count" id="results-count" aria-live="polite">Showing 14 animals</p>
 
         <div class="animal-grid" id="animal-grid">
-          <article class="animal-card" id="animal-milo" data-animal-id="milo" data-name="Milo" data-type="cat" data-age="2 years" data-breed="domestic shorthair" data-gender="male">
+          <article class="animal-card" id="animal-milo" data-animal-id="milo" data-name="Milo" data-type="cat" data-age="2 years" data-gender="male">
             <div class="card-photo">
               <img src="https://images.unsplash.com/photo-1574158622682-e40e69881006?auto=format&fit=crop&w=800&q=80" alt="Milo, a brown tabby cat with bright green eyes" loading="lazy" />
             </div>
@@ -1633,7 +1622,7 @@
             </div>
           </article>
 
-          <article class="animal-card" id="animal-bella" data-animal-id="bella" data-name="Bella" data-type="dog" data-age="3 years" data-breed="golden retriever" data-gender="female">
+          <article class="animal-card" id="animal-bella" data-animal-id="bella" data-name="Bella" data-type="dog" data-age="3 years" data-gender="female">
             <div class="card-photo">
               <img src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=800&q=80" alt="Bella, a cheerful golden retriever with a happy smile" loading="lazy" />
             </div>
@@ -1654,7 +1643,7 @@
             </div>
           </article>
 
-          <article class="animal-card" id="animal-luna" data-animal-id="luna" data-name="Luna" data-type="cat" data-age="1 year" data-breed="ragdoll" data-gender="female">
+          <article class="animal-card" id="animal-luna" data-animal-id="luna" data-name="Luna" data-type="cat" data-age="1 year" data-gender="female">
             <div class="card-photo">
               <img src="https://images.unsplash.com/photo-1495360010541-f48722b34f7d?auto=format&fit=crop&w=800&q=80" alt="Luna, a fluffy ragdoll cat with soft blue eyes" loading="lazy" />
             </div>
@@ -1675,7 +1664,7 @@
             </div>
           </article>
 
-          <article class="animal-card" id="animal-charlie" data-animal-id="charlie" data-name="Charlie" data-type="dog" data-age="4 years" data-breed="beagle" data-gender="male">
+          <article class="animal-card" id="animal-charlie" data-animal-id="charlie" data-name="Charlie" data-type="dog" data-age="4 years" data-gender="male">
             <div class="card-photo">
               <img src="https://images.unsplash.com/photo-1505628346881-b72b27e84530?auto=format&fit=crop&w=800&q=80" alt="Charlie, a beagle with floppy ears sitting outdoors" loading="lazy" />
             </div>
@@ -1696,7 +1685,7 @@
             </div>
           </article>
 
-          <article class="animal-card" id="animal-cleo" data-animal-id="cleo" data-name="Cleo" data-type="cat" data-age="3 years" data-breed="persian" data-gender="female">
+          <article class="animal-card" id="animal-cleo" data-animal-id="cleo" data-name="Cleo" data-type="cat" data-age="3 years" data-gender="female">
             <div class="card-photo">
               <img src="https://images.unsplash.com/photo-1592194996308-7b43878e84a6?auto=format&fit=crop&w=800&q=80" alt="Cleo, a long-haired Persian cat resting on a sofa" loading="lazy" />
             </div>
@@ -1717,7 +1706,7 @@
             </div>
           </article>
 
-          <article class="animal-card" id="animal-max" data-animal-id="max" data-name="Max" data-type="dog" data-age="2 years" data-breed="labrador retriever" data-gender="male">
+          <article class="animal-card" id="animal-max" data-animal-id="max" data-name="Max" data-type="dog" data-age="2 years" data-gender="male">
             <div class="card-photo">
               <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=800&q=80" alt="Max, a friendly labrador retriever looking at the camera" loading="lazy" />
             </div>
@@ -1950,7 +1939,6 @@
             <ul class="details-meta">
               <li><i class="fa-regular fa-calendar" aria-hidden="true"></i> <span id="details-age"></span></li>
               <li><i class="fa-solid fa-paw" aria-hidden="true"></i> <span id="details-species"></span></li>
-              <li><i class="fa-solid fa-dna" aria-hidden="true"></i> <span id="details-breed"></span></li>
               <li><i class="fa-solid fa-venus-mars" aria-hidden="true"></i> <span id="details-gender"></span></li>
             </ul>
             <p class="details-desc" id="details-desc"></p>
@@ -2150,20 +2138,20 @@
 
       /* ===== App: Supabase auth + animal details + adoption applications ===== */
        var ANIMALS = {
-         biscuit:{id:"biscuit",name:"Biscuit",age:"1.5 Years",species:"Dog",breed:"Mixed Breed",gender:"Male",status:"Available",image:"assets/dogs/img9.jpg",alt:"Biscuit, a light-coloured dog",description:"Gentle and slightly shy at first. Biscuit takes time to get friendly."},
-         "milo-bruni":{id:"milo-bruni",name:"Milo and Bruni",age:"4 Months",species:"Dog",breed:"Mixed Breed",gender:"Male",status:"Available",image:"assets/dogs/img15.jpg",alt:"Milo and Bruni, two young dogs",description:"Energetic and playful."},
-         kiko:{id:"kiko",name:"Kiko",age:"1 Year 3 Months",species:"Dog",breed:"Mixed Breed",gender:"Male",status:"Available",image:"assets/dogs/img16.jpg",alt:"Kiko, a brown dog",description:"Calm and intelligent."},
-         tara:{id:"tara",name:"Tara",age:"1 Year 6 Months",species:"Dog",breed:"Mixed Breed",gender:"Female",status:"Available",image:"assets/dogs/img17.jpg",alt:"Tara, a brown dog",description:"Affectionate, greets people happily and adapts well to new surroundings."},
-         shankar:{id:"shankar",name:"Shankar",age:"1 Year",species:"Dog",breed:"Mixed Breed",gender:"Male",status:"Available",image:"assets/dogs/img20.jpg",alt:"Shankar, a young dog",description:"Alert and observant."},
-         susu:{id:"susu",name:"Susu",age:"1 Year",species:"Dog",breed:"Mixed Breed",gender:"Female",status:"Available",image:"assets/dogs/img21.jpg",alt:"Susu, a brown and white dog",description:"Loves company and gets along easily with other dogs."},
-         "upin-ipin":{id:"upin-ipin",name:"Upin and Ipin",age:"5 Months",species:"Dog",breed:"Mixed Breed",gender:"Male",status:"Available",image:"assets/dogs/img22.jpg",alt:"Upin and Ipin, two young dogs",description:"Active and goofy."},
-         molly:{id:"molly",name:"Molly",age:"2 Years",species:"Dog",breed:"Mixed Breed",gender:"Female",status:"Available",image:"assets/dogs/img23.jpg",alt:"Molly, a light-coloured dog",description:"A little timid with new people; needs patience and soft reassurance."},
-         bobby:{id:"bobby",name:"Bobby",age:"9 Months",species:"Dog",breed:"Mixed Breed",gender:"Male",status:"Available",image:"assets/dogs/img27.jpg",alt:"Bobby, a happy brown dog",description:"Friendly and loves outdoor playtime."},
-         blacky:{id:"blacky",name:"Blacky",age:"1 Year 5 Months",species:"Dog",breed:"Mixed Breed",gender:"Female",status:"Available",image:"assets/dogs/img26.jpg",alt:"Blacky, a black and white dog",description:"Slightly cautious at first and becomes a loyal companion afterward."},
-         panda:{id:"panda",name:"Panda",age:"6 Months",species:"Dog",breed:"Mixed Breed",gender:"Female",status:"Available",image:"assets/dogs/img28.jpg",alt:"Panda, a black and tan dog",description:"A bit fierce and guarded around strangers."},
-         oreo:{id:"oreo",name:"Oreo",age:"6 Months",species:"Dog",breed:"Mixed Breed",gender:"Male",status:"Available",image:"assets/dogs/img29.jpg",alt:"Oreo, a black and white puppy",description:"Recovering from a traumatic phase and very scared of people."},
-         kannama:{id:"kannama",name:"Kannama",age:"2 Years 3 Months",species:"Dog",breed:"Mixed Breed",gender:"Female",status:"Available",image:"assets/dogs/img32.jpg",alt:"Kannama, a friendly brown dog",description:"Intelligent and responds well to basic commands."},
-         luna:{id:"luna",name:"Luna",age:"2 Years",species:"Dog",breed:"Mixed Breed",gender:"Male",status:"Available",image:"assets/dogs/img43.jpg",alt:"Luna, a brown dog",description:"Outgoing and friendly."}
+         biscuit:{id:"biscuit",name:"Biscuit",age:"1.5 Years",species:"Dog",gender:"Male",status:"Available",image:"assets/dogs/img9.jpg",alt:"Biscuit, a light-coloured dog",description:"Gentle and slightly shy at first. Biscuit takes time to get friendly."},
+         "milo-bruni":{id:"milo-bruni",name:"Milo and Bruni",age:"4 Months",species:"Dog",gender:"Male",status:"Available",image:"assets/dogs/img15.jpg",alt:"Milo and Bruni, two young dogs",description:"Energetic and playful."},
+         kiko:{id:"kiko",name:"Kiko",age:"1 Year 3 Months",species:"Dog",gender:"Male",status:"Available",image:"assets/dogs/img16.jpg",alt:"Kiko, a brown dog",description:"Calm and intelligent."},
+         tara:{id:"tara",name:"Tara",age:"1 Year 6 Months",species:"Dog",gender:"Female",status:"Available",image:"assets/dogs/img17.jpg",alt:"Tara, a brown dog",description:"Affectionate, greets people happily and adapts well to new surroundings."},
+         shankar:{id:"shankar",name:"Shankar",age:"1 Year",species:"Dog",gender:"Male",status:"Available",image:"assets/dogs/img20.jpg",alt:"Shankar, a young dog",description:"Alert and observant."},
+         susu:{id:"susu",name:"Susu",age:"1 Year",species:"Dog",gender:"Female",status:"Available",image:"assets/dogs/img21.jpg",alt:"Susu, a brown and white dog",description:"Loves company and gets along easily with other dogs."},
+         "upin-ipin":{id:"upin-ipin",name:"Upin and Ipin",age:"5 Months",species:"Dog",gender:"Male",status:"Available",image:"assets/dogs/img22.jpg",alt:"Upin and Ipin, two young dogs",description:"Active and goofy."},
+         molly:{id:"molly",name:"Molly",age:"2 Years",species:"Dog",gender:"Female",status:"Available",image:"assets/dogs/img23.jpg",alt:"Molly, a light-coloured dog",description:"A little timid with new people; needs patience and soft reassurance."},
+         bobby:{id:"bobby",name:"Bobby",age:"9 Months",species:"Dog",gender:"Male",status:"Available",image:"assets/dogs/img27.jpg",alt:"Bobby, a happy brown dog",description:"Friendly and loves outdoor playtime."},
+         blacky:{id:"blacky",name:"Blacky",age:"1 Year 5 Months",species:"Dog",gender:"Female",status:"Available",image:"assets/dogs/img26.jpg",alt:"Blacky, a black and white dog",description:"Slightly cautious at first and becomes a loyal companion afterward."},
+         panda:{id:"panda",name:"Panda",age:"6 Months",species:"Dog",gender:"Female",status:"Available",image:"assets/dogs/img28.jpg",alt:"Panda, a black and tan dog",description:"A bit fierce and guarded around strangers."},
+         oreo:{id:"oreo",name:"Oreo",age:"6 Months",species:"Dog",gender:"Male",status:"Available",image:"assets/dogs/img29.jpg",alt:"Oreo, a black and white puppy",description:"Recovering from a traumatic phase and very scared of people."},
+         kannama:{id:"kannama",name:"Kannama",age:"2 Years 3 Months",species:"Dog",gender:"Female",status:"Available",image:"assets/dogs/img32.jpg",alt:"Kannama, a friendly brown dog",description:"Intelligent and responds well to basic commands."},
+         luna:{id:"luna",name:"Luna",age:"2 Years",species:"Dog",gender:"Male",status:"Available",image:"assets/dogs/img43.jpg",alt:"Luna, a brown dog",description:"Outgoing and friendly."}
        };
 
        function renderAnimalCards(){
@@ -2172,7 +2160,7 @@
          grid.innerHTML="";
          Object.keys(ANIMALS).forEach(function(id){
            var a=ANIMALS[id], genderIcon=a.gender==="Female"?"fa-venus":"fa-mars";
-           grid.insertAdjacentHTML("beforeend", '<article class="animal-card" id="animal-'+a.id+'" data-animal-id="'+a.id+'" data-name="'+a.name+'" data-type="dog" data-age="'+a.age.toLowerCase()+'" data-breed="mixed breed" data-gender="'+a.gender.toLowerCase()+'"><div class="card-photo"><img src="'+a.image+'" alt="'+a.alt+'" loading="lazy" /></div><div class="card-body"><h3 class="card-name">'+a.name+'</h3><p class="card-compact">'+a.age+' &bull; Dog</p><ul class="card-details"><li><i class="fa-regular fa-calendar" aria-hidden="true"></i> '+a.age+'</li><li><i class="fa-solid fa-paw" aria-hidden="true"></i> Dog</li><li><i class="fa-solid fa-dna" aria-hidden="true"></i> Mixed Breed</li><li><i class="fa-solid '+genderIcon+'" aria-hidden="true"></i> '+a.gender+'</li></ul><p class="card-temperament"><strong>Temperament:</strong> '+a.description+'</p><span class="status status-available">Available</span><div class="card-actions"><button class="btn btn-outline js-view-details" type="button">View Details</button><button class="btn btn-primary js-adopt-me" type="button">Adopt Me</button></div></div></article>');
+           grid.insertAdjacentHTML("beforeend", '<article class="animal-card" id="animal-'+a.id+'" data-animal-id="'+a.id+'" data-name="'+a.name+'" data-type="dog" data-age="'+a.age.toLowerCase()+'" data-gender="'+a.gender.toLowerCase()+'"><div class="card-photo"><img src="'+a.image+'" alt="'+a.alt+'" loading="lazy" /></div><div class="card-body"><h3 class="card-name">'+a.name+'</h3><p class="card-compact">'+a.age+' &bull; Dog</p><ul class="card-details"><li><i class="fa-regular fa-calendar" aria-hidden="true"></i> '+a.age+'</li><li><i class="fa-solid fa-paw" aria-hidden="true"></i> Dog</li><li><i class="fa-solid '+genderIcon+'" aria-hidden="true"></i> '+a.gender+'</li></ul><p class="card-temperament"><strong>Temperament:</strong> '+a.description+'</p><span class="status status-available">Available</span><div class="card-actions"><button class="btn btn-outline js-view-details" type="button">View Details</button><button class="btn btn-primary js-adopt-me" type="button">Adopt Me</button></div></div></article>');
          });
        }
        renderAnimalCards();
@@ -2347,7 +2335,6 @@
         var st = document.getElementById("details-status"); st.textContent = a.status; st.className = "status " + statusClass(a.status);
         document.getElementById("details-age").textContent = a.age;
         document.getElementById("details-species").textContent = a.species;
-        document.getElementById("details-breed").textContent = a.breed;
         document.getElementById("details-gender").textContent = a.gender;
         document.getElementById("details-desc").textContent = a.description;
         var note = document.getElementById("details-note"); note.textContent=""; note.className="details-note";
@@ -2387,7 +2374,7 @@
         document.getElementById("adopt-animal-photo").src=a.image;
         document.getElementById("adopt-animal-photo").alt=a.alt;
         document.getElementById("adopt-animal-name").textContent=a.name;
-        document.getElementById("adopt-animal-meta").textContent=a.age + " \u2022 " + a.species + " \u2022 " + a.breed + " \u2022 " + a.gender;
+         document.getElementById("adopt-animal-meta").textContent=a.age + " \u2022 " + a.species + " \u2022 " + a.gender;
         document.getElementById("adopt-name").value = userName(user);
         document.getElementById("adopt-email").value = user.email || "";
         document.getElementById("adopt-phone").value=""; document.getElementById("adopt-address").value=""; document.getElementById("adopt-reason").value="";
@@ -2799,7 +2786,6 @@
       var search = document.getElementById("animal-search");
       var typeFilter = document.getElementById("filter-type");
       var ageFilter = document.getElementById("filter-age");
-       var breedFilter = document.getElementById("filter-breed");
        var genderFilter = document.getElementById("filter-gender");
        var sortAnimals = document.getElementById("sort-animals");
       var cards = Array.prototype.slice.call(document.querySelectorAll(".animal-card"));
@@ -2810,7 +2796,6 @@
         var term = search.value.trim().toLowerCase();
         var type = typeFilter.value;
         var age = ageFilter.value;
-        var breed = breedFilter.value;
         var gender = genderFilter.value;
          var visible = 0;
 
@@ -2831,7 +2816,6 @@
             (!term || card.dataset.name.toLowerCase().indexOf(term) !== -1) &&
             (type === "all" || card.dataset.type === type) &&
             (age === "all" || card.dataset.age === age) &&
-            (breed === "all" || card.dataset.breed === breed) &&
             (gender === "all" || card.dataset.gender === gender);
 
           card.hidden = !matches;
@@ -2844,7 +2828,7 @@
           : "Showing " + visible + " animals";
       }
 
-       [search, typeFilter, ageFilter, breedFilter, genderFilter, sortAnimals].forEach(function (control) {
+       [search, typeFilter, ageFilter, genderFilter, sortAnimals].forEach(function (control) {
         control.addEventListener("input", applyFilters);
         control.addEventListener("change", applyFilters);
       });
